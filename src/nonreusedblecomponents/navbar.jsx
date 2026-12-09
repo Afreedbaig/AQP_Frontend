@@ -6,7 +6,7 @@ import { useState } from "react";
 function Navbar() {
     const navigate = useNavigate();
     const { user, logout } = useAuth();
-    console.log(user);
+
     const [Showdrop, Setshowdrop] = useState(false);
     return (
         <>

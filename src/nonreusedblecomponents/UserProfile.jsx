@@ -222,7 +222,7 @@ function UserProfile() {
                                 src={
                                     user.picture
                                         ? user.picture
-                                        : "/public/profile_pic.jpg"
+                                        : "profile_pic.jpg"
                                 }
                                 alt=""
                                 className="profilepicP"
@@ -234,7 +234,7 @@ function UserProfile() {
                                 }}
                             >
                                 <img
-                                    src="public/pencil.svg"
+                                    src="/pencil.svg"
                                     alt=""
                                     className="pencilP"
                                 />
