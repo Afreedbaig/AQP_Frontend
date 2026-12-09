@@ -1,0 +1,69 @@
+import { useRef, useState, useEffect } from "react";
+import "./InputDropdownElement.css";
+function InputDropdownElement({ value, change, list, Handeluniselect }) {
+    const [show, Setshow] = useState(false);
+    const dropdownRef = useRef(null);
+    useEffect(() => {
+        const handleClickOutside = (event) => {
+            if (
+                dropdownRef.current &&
+                !dropdownRef.current.contains(event.target)
+            ) {
+                Setshow(false);
+            }
+        };
+
+        document.addEventListener("pointerdown", handleClickOutside);
+
+        return () => {
+            document.removeEventListener("pointerdown", handleClickOutside);
+        };
+    }, []);
+
+    return (
+        <div className="WRAP" ref={dropdownRef}>
+            <input
+                type="text"
+                value={value}
+                onChange={change}
+                onClick={() => Setshow(true)}
+                onTouchStart={() => Setshow(true)}
+            />
+            {list.length != 0 && show == true && (
+                <div className="Drop">
+                    {list.map((a) => {
+                        if (a.startsWith(value.toLowerCase())) {
+                            return (
+                                <button
+                                    key={a}
+                                    className="inputbtn"
+                                    onClick={(e) => {
+                                        Handeluniselect(e);
+                                        Setshow(false);
+                                    }}
+                                >
+                                    {a}
+                                </button>
+                            );
+                        }
+                    })}
+                    <p style={{ textAlign: "center" }}>
+                        {" "}
+                        Anything missing?
+                        <span
+                            style={{
+                                color: "blue",
+                                cursor: "pointer",
+                                textDecoration: "underline",
+                            }}
+                        >
+                            Mail us
+                        </span>
+                    </p>
+                </div>
+            )}
+        </div>
+    );
+}
+
+export default InputDropdownElement;

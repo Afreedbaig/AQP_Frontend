@@ -1,0 +1,57 @@
+.ddwrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: white;
+    position: relative;
+    width: 220px;
+    text-align: center;
+    padding: 3px;
+    border: 1px black solid;
+    border-radius: 10px;
+    cursor: pointer;
+    user-select: none;
+}
+.ddwrap:hover,
+.ddwrap:active {
+    border-color: var(--accent-primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+.dropimg {
+    width: 15px;
+    height: 15px;
+    transition: transform 0.2s ease;
+}
+.dropimg.open {
+    transform: rotate(180deg);
+}
+.ddDrop {
+    background-color: wheat;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    overflow-y: auto;
+    position: absolute;
+    width: 100%;
+    z-index: 10;
+    top: 100%;
+    left: 0;
+    max-height: 200px;
+}
+.ddDrop > button {
+    width: 100%;
+}
+.inputbtnn {
+    /* height: 30px; */
+    padding: 5px;
+    border: none;
+    border-bottom: 1px solid black;
+}
+@media (width<600px) {
+    .ddwrap {
+        min-width: none;
+        max-width: none;
+        /* width: fit-content; */
+        width: 100%;
+    }
+}

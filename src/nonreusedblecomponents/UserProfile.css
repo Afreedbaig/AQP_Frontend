@@ -1,0 +1,320 @@
+.UserMain {
+    height: 100dvh;
+    gap: 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+.homedivv {
+    display: flex;
+    align-items: center;
+}
+.homeicon {
+    width: 35px;
+}
+.leadericon {
+    width: 20px;
+    margin: 0 10px;
+}
+
+.logoutimg {
+    width: 20px;
+    margin: 0 10px;
+}
+
+.homediv2 {
+    display: flex;
+    align-items: center;
+    /* justify-content: center; */
+    border: 1px solid black;
+    padding: 5px;
+    border-radius: 10px;
+}
+
+.homelogoutbuttons {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: white;
+    padding: 10px 30px;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.5);
+    /* border-radius: 10px; */
+}
+
+.UserandUploads {
+    padding: 20px 40px;
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    gap: 10px;
+}
+.Profile {
+    display: flex;
+    flex-direction: column;
+    width: 40%;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: white;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.5);
+    border-radius: 10px;
+}
+.profilewrapper {
+    background-color: rgba(0, 0, 0, 0.1);
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.5);
+    border-radius: 25px;
+    width: 50%;
+    height: 250px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.profilepic {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 50%;
+    width: 80%;
+    height: 80%;
+    position: relative;
+}
+.profilepicP {
+    height: 200px;
+    width: 200px;
+    border-radius: 50%;
+}
+.pencil {
+    background-color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    border-radius: 50%;
+    top: 70%;
+    right: 10%;
+    width: 40px;
+    height: 40px;
+    border: none;
+}
+.pencilP {
+    width: 50%;
+}
+.nameeditholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+}
+.profilesecUp {
+    width: 50%;
+    display: flex;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 1px solid black;
+}
+.uploadsimg {
+    width: 20px;
+}
+.leaderrank {
+    width: 20px;
+    margin-right: 5px;
+}
+.profilethird {
+    width: 50%;
+    display: flex;
+    align-items: center;
+}
+.editProfilePic {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+.editProfileUserSelect {
+    padding: 10px;
+    background-color: white;
+    width: 30%;
+    height: 70dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+.backholder {
+    width: 100%;
+    display: flex;
+    flex-direction: row-reverse;
+}
+.bakcimg {
+    width: 30px;
+}
+.currProfile {
+    border-radius: 50%;
+    width: 200px;
+    height: 200px;
+}
+.currProfile > img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+}
+.changeProflie {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.Upload {
+    padding: 30px;
+    background-color: white;
+    flex: 1;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.5);
+    border-radius: 10px;
+}
+.NameStatus {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    width: 100%;
+    background-color: lightgrey;
+    border-top-right-radius: 10px;
+    border-top-left-radius: 10px;
+    border-bottom: 2px solid black;
+}
+.UploadsCard {
+    width: 100%;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid black;
+}
+.Fetchedupname {
+    width: 70%;
+}
+.Pending {
+    padding: 3px 5px;
+    border-radius: 20px;
+    background-color: orange;
+}
+.Approved {
+    padding: 3px 5px;
+    border-radius: 20px;
+    background-color: lightgreen;
+    /* color: white; */
+}
+.UploadsMainList {
+    width: 100%;
+}
+.NN {
+    width: 70%;
+}
+.uploadscontainer {
+    margin-top: 10px;
+    padding: 10px;
+
+    user-select: none;
+    height: 80%;
+}
+
+.n {
+    display: inline-block;
+    width: 80%;
+    text-align: center;
+}
+.s {
+    display: inline-block;
+    width: 20%;
+    text-align: center;
+}
+
+.beforens {
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 30px;
+}
+.pagebuttons {
+    height: 20px;
+    text-align: center;
+}
+
+.ns {
+    display: flex;
+    justify-content: space-around;
+}
+
+.gridcontainer {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 5px;
+    margin-top: 30px;
+    padding: 0 30px;
+}
+.abovepagebuttons {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    margin-top: 10px;
+}
+.abovepagebuttonsbody {
+    padding: 10px;
+    flex: 1;
+    overflow-y: scroll;
+}
+.currpagenum {
+    margin: 0 10px;
+}
+
+@media screen and (max-width: 500px) {
+    .profilesecUp {
+        width: 80%;
+        justify-content: center;
+    }
+    .profilethird {
+        justify-content: center;
+    }
+    .homelogoutbuttons {
+        padding: 5px 3px;
+        font-size: small;
+    }
+    .UserandUploads {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        padding: 10px;
+    }
+    .Profile {
+        width: 100%;
+        padding: 20px 0;
+    }
+    .profilewrapper {
+        width: 70%;
+    }
+    .editProfileUserSelect {
+        width: 80%;
+    }
+    .gridcontainer {
+        margin-top: 10px;
+        display: grid;
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+        gap: 20px 5px;
+        margin-top: 30px;
+        padding: 0 30px;
+    }
+    .uploadscontainer {
+        margin-top: 10px;
+        padding: 5px;
+    }
+    .n {
+        display: inline-block;
+        width: 70%;
+        text-align: center;
+    }
+    .s {
+        display: inline-block;
+        width: 30%;
+        text-align: center;
+    }
+}

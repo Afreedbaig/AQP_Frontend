@@ -1,0 +1,28 @@
+@import url(https://fonts.googleapis.com/css?family=Poppins:100,100italic,200,200italic,300,300italic,regular,italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic);
+
+body {
+    background-color: var(--bg-page);
+}
+* {
+    margin: 0;
+    color: #18181b;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: poppins;
+}
+:root {
+    /* 60% Primary Background */
+    --bg-page: #faf6f0; /* Warm ivory/paper */
+    --bg-surface: #ffffff; /* Clean white inputs & header */
+
+    /* 30% Text & Borders */
+    --text-primary: #1c1917; /* Warm charcoal ink */
+    --text-secondary: #57534e; /* Muted stone grey */
+    --border-subtle: #d6d3d1; /* Warm neutral border */
+
+    /* 10% Brand & Action Accents */
+    --accent-primary: #0f766e; /* Deep academic teal (or #1D4ED8 royal blue) */
+    --accent-hover: #115e59;
+    --danger-subtle: #fee2e2;
+    --danger-text: #b91c1c;
+}

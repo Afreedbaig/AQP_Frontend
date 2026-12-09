@@ -1,0 +1,110 @@
+.SearchMaindiv {
+    padding: 20px 30px;
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 20px 10px;
+    max-width: 1100px;
+    margin-inline: auto;
+    border: 1px solid #dcd7cd;
+    border-radius: 10px;
+    box-shadow: 0 6px 24px rgba(24, 24, 27, 0.05);
+    background-color: var(--bg-surface);
+}
+
+.lablee {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: #52525b;
+}
+.searchbtnholder {
+    padding: 20px;
+    text-align: center;
+}
+.Searchbtn {
+    padding: 8px;
+    border-radius: 10px;
+}
+.Searchbtn:hover {
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
+}
+.Searchres {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: white;
+    padding: 10px 5px;
+    gap: 20px;
+}
+
+.searchrescard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    border: 1px solid gray;
+    padding: 10px 8px;
+    border-radius: 10px;
+    box-shadow: rgba(0, 0, 0, 0.2);
+}
+.searchtop {
+    display: flex;
+    width: inherit;
+    justify-content: space-between;
+    width: 100%;
+}
+.searchname {
+    display: block;
+    width: 70%;
+}
+.searchcardinnerdiv {
+    display: flex;
+    width: 20%;
+    justify-content: space-between;
+    align-items: center;
+}
+.searchbottom {
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+.FrameS {
+    height: 100%;
+    width: 80%;
+    height: 400px;
+}
+.mobilelist {
+    display: none;
+}
+@media (width<600px) {
+    .mobileclose {
+        display: none;
+    }
+    .mobilelist {
+        display: block;
+        width: 90%;
+        margin: auto;
+        background-color: white;
+        padding: 5px;
+    }
+    .SearchMaindiv {
+        margin-top: 5px;
+        font-size: small;
+        grid-template-columns: repeat(1, auto);
+        width: 90%;
+    }
+    .searchrescard {
+        font-size: small;
+    }
+
+    .searchname {
+        width: 50%;
+    }
+    .searchcardinnerdiv {
+        width: 40%;
+    }
+}

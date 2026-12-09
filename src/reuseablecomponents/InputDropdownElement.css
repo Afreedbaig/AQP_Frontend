@@ -1,0 +1,42 @@
+.WRAP {
+    display: flex;
+    width: 220px;
+    position: relative;
+}
+.WRAP:active,
+.WRAP:hover {
+    border-color: var(--accent-primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+.inputbtn {
+    /* height: 50px; */
+    padding: 5px;
+    border: none;
+    border-bottom: 1px solid black;
+}
+
+.WRAP > input {
+    width: 100%;
+
+    padding: 2px;
+}
+.Drop {
+    background-color: white;
+    overflow-y: auto;
+    position: absolute;
+    width: 100%;
+    z-index: 10;
+    border: 1px solid black;
+    top: 100%;
+    left: 0;
+    max-height: 200px;
+}
+.Drop > button {
+    width: 100%;
+}
+@media (width<600px) {
+    .WRAP {
+        width: 100%;
+    }
+}

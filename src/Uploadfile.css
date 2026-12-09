@@ -1,0 +1,68 @@
+.uploadmainbox {
+    margin-top: 20px;
+    width: 80%;
+    border-radius: 10px;
+    border: 2px solid black;
+    padding: 10px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-inline: auto;
+    gap: 20px;
+    background-color: white;
+}
+
+.subb {
+    display: flex;
+    flex-direction: column;
+    width: 220px;
+}
+
+.r4 {
+    display: flex;
+    justify-content: center;
+    padding-top: 10px;
+    text-align: center;
+}
+
+.Iframe {
+    display: block;
+    width: 90%;
+    margin: 10px auto 0;
+    height: 400px;
+}
+
+.sub {
+    margin: 20px 0px;
+    text-align: center;
+}
+
+.loading-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    display: grid;
+    place-items: center;
+    z-index: 999;
+}
+
+.subbmob {
+    width: 100%;
+}
+.Selectpdfbtn {
+    padding: 5px;
+    border-radius: 10px;
+}
+
+@media (width<600px) {
+    .uploadmainbox {
+        font-size: small;
+    }
+    .uploadmainbox {
+        grid-template-columns: repeat(1, auto);
+        width: 90%;
+        padding: 10px 20px;
+    }
+    .subb {
+        width: 100%;
+    }
+}

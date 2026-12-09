@@ -1,0 +1,47 @@
+.bgg {
+    background: linear-gradient(90deg, #38d6d6 0%, #5b8def 48%, #9b1fe8 100%);
+}
+.loginsingupMain {
+    display: grid;
+    height: 100dvh;
+    width: 340px;
+    grid-template-columns: auto;
+    margin-inline: auto;
+    place-items: center;
+}
+
+.Loginn {
+    background-color: white;
+    /* height: 50%; */
+    padding: 25px;
+    width: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+}
+.inerlog {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+.INN {
+    height: 30px;
+}
+.libtn {
+    width: 100%;
+    background: linear-gradient(90deg, #38d6d6 0%, #5b8def 48%, #9b1fe8 100%);
+    font-weight: bold;
+    color: white;
+    height: 30px;
+}
+.libtn:hover,
+.INN:hover,
+.googlee:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.googlee {
+    width: fit-content;
+}

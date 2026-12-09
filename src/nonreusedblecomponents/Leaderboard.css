@@ -1,0 +1,216 @@
+.LeaderMain {
+    /* background-color: white; */
+    margin-top: 40px;
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+}
+.Maincontributers {
+    /* background-color: white; */
+    width: 60%;
+    display: flex;
+    align-items: end;
+    gap: 10px;
+    justify-content: space-around;
+    margin: 10px 0;
+}
+.Maincard {
+    border-radius: 20px;
+    background-color: white;
+    border: 3px solid;
+    width: 30%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 200px;
+}
+.Firstprize {
+    height: 250px;
+    border-color: rgb(212, 175, 55);
+}
+.coloreddiv {
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    height: 30%;
+    /* background-color: gold; */
+    width: 100%;
+    position: relative;
+}
+.borderring {
+    position: absolute;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    top: 50%;
+    right: 50%;
+    transform: translateX(50%);
+    border: 4px solid;
+}
+.bordergold {
+    border-color: rgb(212, 175, 55);
+}
+.bordersilver {
+    border-color: rgb(192, 192, 192);
+}
+.borderbronze {
+    border-color: rgb(205, 127, 50);
+}
+.gold {
+    background-color: rgb(212, 175, 55);
+}
+.silver {
+    background-color: rgb(192, 192, 192);
+}
+.bronze {
+    background-color: rgb(205, 127, 50);
+}
+.maincardimg {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    top: 50%;
+    /* inset: 0; */
+    right: 50%;
+    /* margin: 10% auto 0; */
+    transform: translateX(50%);
+    border-radius: 50%;
+}
+
+.maincardprofile {
+    border-radius: 50%;
+    width: 100%;
+    height: 100%;
+}
+
+.RCT {
+    width: 60%;
+    border-top-right-radius: 10px;
+    border-top-left-radius: 10px;
+    background-color: gray;
+    display: flex;
+    align-items: center;
+    padding: 5px 15px;
+}
+.Rrank {
+    width: 20%;
+}
+.Contri {
+    flex: 1;
+}
+.TP {
+    width: 20%;
+}
+.LeaderMid {
+    width: 60%;
+    background-color: white;
+    height: 550px;
+    /* min-height: 450px; */
+    /* border-radius: 25px; */
+    /* padding: 10px; */
+    overflow-y: scroll;
+}
+.Lcard {
+    /* margin: 10px; */
+    padding: 5px 15px;
+
+    display: flex;
+
+    align-items: center;
+    background-color: white;
+    border-bottom: 2px solid black;
+    /* box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.5); */
+    /* border-radius: 20px; */
+}
+.profileimg {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+}
+.rankspan {
+    width: 20%;
+}
+.W {
+    flex: 1;
+    display: flex;
+    /* width: 80%; */
+    align-items: center;
+
+    /* justify-content: space-between; */
+}
+.WW {
+    width: 50px;
+    height: 50px;
+    margin-right: 10px;
+    position: relative;
+}
+.totalholderdiv {
+    width: 15%;
+}
+.WWa {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+    border-radius: 50%;
+}
+.border0 {
+    border: 3px #f5b700 solid;
+}
+.border1 {
+    border: 3px #cbd5e1 solid;
+}
+.border2 {
+    border: 3px #d97706 solid;
+}
+.itemno1 {
+    width: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.Mobilee {
+    display: none;
+}
+
+@media (width<500px) {
+    .PCc {
+        display: none;
+    }
+    .MobileDiv1 {
+        width: 60%;
+    }
+    .MobileDiv2 {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        gap: 50px;
+    }
+    .bordersilver {
+        width: 40%;
+    }
+    .borderbronze {
+        width: 40%;
+    }
+    .Maincontributers {
+        width: 95%;
+        flex-direction: column;
+        align-items: center;
+    }
+    .Firstprize {
+        width: 100%;
+    }
+    .Mobilee {
+        display: flex;
+    }
+    .RCT {
+        width: 95%;
+        font-size: small;
+    }
+    .LeaderMid {
+        width: 95%;
+        font-size: small;
+    }
+}

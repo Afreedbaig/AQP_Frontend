@@ -1,0 +1,75 @@
+:root {
+    --box-width-admin: 90%;
+    --box-padding: 5px 10px;
+}
+p {
+    user-select: none;
+}
+button {
+    cursor: pointer;
+    user-select: none;
+}
+
+.AdminMain {
+    width: var(--box-width-admin);
+    display: flex;
+    flex-direction: column;
+    margin: 20px auto 0;
+    background-color: wheat;
+    padding: 10px 20px;
+}
+.hihallo {
+    text-align: center;
+}
+.ApprovalsUsers {
+    padding: var(--box-padding);
+    border-radius: 10px;
+    box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.7);
+    /* background-color: rgba(255, 255, 255, 0.3); */
+    backdrop-filter: blur(10px);
+    margin-bottom: 25px;
+}
+.Approvals {
+    padding: var(--box-padding);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    min-height: 300px;
+    max-height: 75dvh;
+    overflow-y: auto;
+}
+.oneofapprovals {
+    padding: 0 20px;
+    margin: 5px auto 5px;
+    border: 2px solid black;
+    border-radius: 15px;
+}
+
+.showfirst {
+    display: flex;
+    padding: 10px;
+    justify-content: space-between;
+    border-radius: 10px;
+}
+
+.showsecondd {
+    display: flex;
+    margin: 10px auto 10px;
+    background-color: white;
+    border-radius: 10px;
+    padding: 10px;
+}
+.LeftData {
+    width: 60%;
+}
+.RightData {
+    width: 40%;
+}
+
+.iiframe {
+    display: block;
+    opacity: 0;
+    transition: opacity 0.1s ease-in;
+    margin: 10px auto;
+    width: 90%;
+    height: 500px;
+}
