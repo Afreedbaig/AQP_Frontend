@@ -81,6 +81,9 @@
     display: none;
 }
 @media (width<600px) {
+    .Searchres {
+        width: 90%;
+    }
     .mobileclose {
         display: none;
     }
