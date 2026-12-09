@@ -24,8 +24,9 @@ function Admin() {
             credentials: "include",
             headers: { "Content-Type": "application/json" },
         });
-        if (unapprovedlist.ok) {
-            SetList(await unapprovedlist.json());
+        if (unapprovedlist) {
+            console.log(unapprovedlist);
+            SetList(unapprovedlist);
         } else {
             SetList([]);
         }
@@ -49,11 +50,11 @@ function Admin() {
         Setshowframe1(!showframe1);
     };
     useEffect(() => {
-        getunapprovedpdfs();
-        if (user == undefined || user == null || user.Role != "Admin") {
+        if (user == undefined || user == null || user.role != "Admin") {
             navigate("/");
             return;
         }
+        getunapprovedpdfs();
     }, []);
     const rowprops = {
         editingWhat,
