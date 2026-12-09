@@ -213,27 +213,31 @@ function Leaderboard() {
                     <div className="LeaderMid">
                         {dbdata.map((a, idx) => {
                             if (idx > 2) {
-                                <div className="Lcard" key={idx}>
-                                    <span className="rankspan">#{idx + 1}</span>
-                                    <div className="W">
-                                        <div className="WW">
-                                            <img
-                                                className="profileimg"
-                                                src="/default.png"
-                                                alt=""
-                                            />
-                                            <div
-                                                className={
-                                                    "WWa " + `border${idx}`
-                                                }
-                                            ></div>
+                                return (
+                                    <div className="Lcard" key={idx}>
+                                        <span className="rankspan">
+                                            #{idx + 1}
+                                        </span>
+                                        <div className="W">
+                                            <div className="WW">
+                                                <img
+                                                    className="profileimg"
+                                                    src="/default.png"
+                                                    alt=""
+                                                />
+                                                <div
+                                                    className={
+                                                        "WWa " + `border${idx}`
+                                                    }
+                                                ></div>
+                                            </div>
+                                            <span>{a.Username}</span>
                                         </div>
-                                        <span>{a.Username}</span>
+                                        <div className="totalholderdiv">
+                                            {a.Total}
+                                        </div>
                                     </div>
-                                    <div className="totalholderdiv">
-                                        {a.Total}
-                                    </div>
-                                </div>;
+                                );
                             }
                         })}
                     </div>
