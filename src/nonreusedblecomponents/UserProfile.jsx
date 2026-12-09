@@ -220,9 +220,7 @@ function UserProfile() {
                         <div className="profilepic">
                             <img
                                 src={
-                                    user.picture
-                                        ? user.picture
-                                        : "profile_pic.jpg"
+                                    user.picture ? user.picture : "/default.png"
                                 }
                                 alt=""
                                 className="profilepicP"
