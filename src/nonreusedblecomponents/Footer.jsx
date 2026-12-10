@@ -4,9 +4,19 @@ function Footer() {
     const navigate = useNavigate();
     return (
         <div className="footermain">
-            <span className="Ppp" onClick={() => navigate("/privacy")}>
-                private policy
-            </span>
+            <div>
+                <span
+                    className="Ppp"
+                    style={{ marginRight: "10px" }}
+                    onClick={() => navigate("/terms")}
+                >
+                    {" "}
+                    Terms of service
+                </span>
+                <span className="Ppp" onClick={() => navigate("/privacy")}>
+                    private policy
+                </span>
+            </div>
             <img
                 onClick={() => {
                     window.open(

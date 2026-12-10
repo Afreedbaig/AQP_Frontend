@@ -5,14 +5,17 @@
     display: flex;
     flex-direction: row-reverse;
     height: 50px;
-    /* flex-direction: column; */
     padding: 5px 50px;
     align-items: end;
-    /* font-weight: bold; */
     justify-content: space-between;
 }
 
 .Ppp {
     text-decoration: underline;
     cursor: pointer;
+}
+@media (width<600px) {
+    .footermain {
+        padding: 5px 10px;
+    }
 }

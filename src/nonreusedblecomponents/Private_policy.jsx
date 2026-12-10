@@ -146,10 +146,11 @@ function Private_policy() {
                     </p>
                     <ul>
                         <li>
-                            <strong>Website:</strong> [your site URL]
+                            <strong>Website:</strong>{" "}
+                            https://aqp-frontend-kdnw.onrender.com/
                         </li>
                         <li>
-                            <strong>Email:</strong> [your support email]
+                            <strong>Email:</strong> mafreedbaig@gmail.com
                         </li>
                     </ul>
                 </div>

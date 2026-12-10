@@ -9,6 +9,7 @@ import { useState } from "react";
 import UserProfile from "./nonreusedblecomponents/UserProfile";
 import Leaderboard from "./nonreusedblecomponents/Leaderboard";
 import Private_policy from "./nonreusedblecomponents/Private_policy";
+import Terms from "./nonreusedblecomponents/Terms";
 function App() {
     const { user, message, Settoastmessage } = useAuth();
     const [reloadUplaod, setReloadUpload] = useState(0);
@@ -32,7 +33,8 @@ function App() {
                 <Route path="/Admin" element={<Admin />} />
                 <Route path="/me" element={<UserProfile />} />
                 <Route path="/leaderboard" element={<Leaderboard />} />
-                <Route path="/Privacy" element={<Private_policy />} />
+                <Route path="/privacy" element={<Private_policy />} />
+                <Route path="/terms" element={<Terms />} />
             </Routes>
         </>
     );
