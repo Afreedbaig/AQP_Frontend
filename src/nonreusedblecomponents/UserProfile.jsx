@@ -15,7 +15,7 @@ function UserProfile() {
             method: "GET",
             credentials: "include",
         });
-        console.log(res);
+        // console.log(res);
         if (res.docs && res.docs.length > 0) {
             setUserUploads(res.docs);
         }
@@ -132,7 +132,7 @@ function UserProfile() {
                 setUsernameEditing("");
             }
         } catch (e) {
-            console.log(e);
+            // console.log(e);
         }
     };
     const [openpdfdesc, setopenpdfdesc] = useState("");
@@ -245,7 +245,7 @@ function UserProfile() {
                                     <div className="backholder">
                                         <img
                                             onClick={() => {
-                                                console.log("clicked");
+                                                // console.log("clicked");
                                                 setShowEditProfile(false);
                                                 selectProfilePicInputRef.current.value =
                                                     "";

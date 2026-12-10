@@ -25,10 +25,10 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    height: 200px;
+    height: 300px;
 }
 .Firstprize {
-    height: 250px;
+    height: 350px;
     border-color: rgb(212, 175, 55);
 }
 .coloreddiv {
@@ -180,13 +180,13 @@
         display: none;
     }
     .MobileDiv1 {
-        width: 60%;
+        width: 50%;
     }
     .MobileDiv2 {
         width: 100%;
         display: flex;
         justify-content: center;
-        gap: 50px;
+        gap: 20px;
     }
     .bordersilver {
         width: 40%;
@@ -199,8 +199,15 @@
         flex-direction: column;
         align-items: center;
     }
+    .LeaderMain {
+        margin-top: 10px;
+    }
+    .Maincard {
+        height: 200px;
+    }
     .Firstprize {
         width: 100%;
+        height: 250px;
     }
     .Mobilee {
         display: flex;

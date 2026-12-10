@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect } from "react";
 import "./InputDropdownElement.css";
-function InputDropdownElement({ value, change, list, Handeluniselect }) {
+function InputDropdownElement({ value, change, list, Handeluniselect, clear }) {
     const [show, Setshow] = useState(false);
     const dropdownRef = useRef(null);
     useEffect(() => {
@@ -19,16 +19,28 @@ function InputDropdownElement({ value, change, list, Handeluniselect }) {
             document.removeEventListener("pointerdown", handleClickOutside);
         };
     }, []);
-
+    const [showbutton, Setshowbutton] = useState(false);
     return (
         <div className="WRAP" ref={dropdownRef}>
             <input
                 type="text"
                 value={value}
                 onChange={change}
-                onClick={() => Setshow(true)}
+                onClick={() => {
+                    Setshow(true);
+                    Setshowbutton(true);
+                }}
                 onTouchStart={() => Setshow(true)}
             />
+            {showbutton && value != "" && (
+                <button
+                    onClick={clear}
+                    style={{ padding: "0px 5px", marginLeft: "5px" }}
+                >
+                    x
+                </button>
+            )}
+
             {list.length != 0 && show == true && (
                 <div className="Drop">
                     {list.map((a) => {
@@ -39,6 +51,7 @@ function InputDropdownElement({ value, change, list, Handeluniselect }) {
                                     className="inputbtn"
                                     onClick={(e) => {
                                         Handeluniselect(e);
+                                        Setshowbutton(false);
                                         Setshow(false);
                                     }}
                                 >

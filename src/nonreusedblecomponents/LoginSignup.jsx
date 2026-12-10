@@ -15,7 +15,7 @@ function LoginSignup() {
     if (user && user.username) {
         // navigate("/");
         // Settoastmessage("you are already logged in!");
-        console.log("hi");
+        // console.log("hi");
     }
     const [inputdetails, setInputdetails] = useState({
         Username: "",

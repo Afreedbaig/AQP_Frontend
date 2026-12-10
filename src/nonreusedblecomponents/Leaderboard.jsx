@@ -15,7 +15,7 @@ function Leaderboard() {
             },
             Settoastmessage,
         );
-        console.log(d);
+        // console.log(d);
         if (d.arr) {
             setdbdata(d.arr);
         }

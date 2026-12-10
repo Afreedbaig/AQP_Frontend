@@ -11,7 +11,7 @@ function LatestQps({ show }) {
         });
         if (db.ok) {
             const jsondb = await db.json();
-            console.log(jsondb);
+            // console.log(jsondb);
             setLatestP([...jsondb, ...jsondb]);
         }
     };

@@ -6,13 +6,11 @@ import "./Searchsection.css";
 import helper from "../helper.js";
 import { useEffect, useState } from "react";
 import Baseurl from "../url.js";
+import { useSearchParams } from "react-router-dom";
 function Searchsection() {
-    const { Settoastmessage, user } = useAuth();
-    const [inputOptions, setInputOptions] = useState({
-        Universityinput: "",
-        Attempttype: "Not Specified",
-    });
+    const [Searchparam, setSearchparams] = useSearchParams();
     const [dbUniname, Setdbuniname] = useState([]);
+    const [fetchedpapers, setfetchedpapers] = useState([]);
     async function fetchuninames() {
         const getallunis = await fetch(`${Baseurl}api/home`, {
             method: "GET",
@@ -27,6 +25,82 @@ function Searchsection() {
     useEffect(() => {
         fetchuninames();
     }, []);
+    useEffect(() => {
+        const University = Searchparam.get("University");
+        if (University == undefined || dbUniname.includes(University) != true) {
+            setInputOptions({
+                Universityinput: "",
+                Assesmenttype: "Not Specified",
+            });
+            return;
+        }
+        const Program = Searchparam.get("Program");
+        const Branch = Searchparam.get("Branch");
+        const Year = Searchparam.get("Year");
+        const Semester = Searchparam.get("Semester");
+        const Month = Searchparam.get("Month");
+        const Examtype = Searchparam.get("Examtype");
+        const Semtype = Searchparam.get("Semtype");
+        const Endobj = {
+            University,
+            Program,
+            Branch,
+            Year,
+            Semester,
+            Month,
+            Examtype,
+            Semtype,
+        };
+        const searchdata = new URLSearchParams();
+        Object.keys(Endobj).map((a) => {
+            if (Endobj[a]) searchdata.set(a, Endobj[a]);
+        });
+        const sendSearchreq = async () => {
+            const f = await fetch(
+                `${Baseurl}api/searchpaper?${searchdata.toString()}`,
+                {
+                    method: "GET",
+                },
+            );
+            const databack = await f.json();
+            if (f.ok && databack && databack.length > 0) {
+                if (Object.keys(singleUniversityDetails).length == 0) {
+                    getSingleUniversityDetails(University);
+                }
+                setfetchedpapers(databack);
+                Object.keys(Endobj).map((a) => {
+                    if (Endobj[a] != null) {
+                        setInputOptions((prev) => ({
+                            ...prev,
+                            [a]: Endobj[a],
+                        }));
+                    }
+                });
+                // console.log(Endobj);
+                setInputOptions((prev) => {
+                    // console.log(prev);
+                    return {
+                        ...prev,
+                        Universityinput: University,
+                    };
+                });
+            } else {
+                Settoastmessage("No papers found. try with less filters.");
+                if (fetchedpapers.length > 0) {
+                    setfetchedpapers([]);
+                }
+            }
+        };
+        sendSearchreq();
+    }, [Searchparam.toString(), dbUniname]);
+
+    const { Settoastmessage, user } = useAuth();
+    const width = window.matchMedia("(max-width:600px)").matches;
+
+    const [inputOptions, setInputOptions] = useState({
+        Universityinput: "",
+    });
+
     const [singleUniversityDetails, setSingleUniversityDetails] = useState({});
     async function getSingleUniversityDetails(name) {
         const singleUniversity = await fetch(`${Baseurl}api/getoneuniinfo`, {
@@ -53,33 +127,22 @@ function Searchsection() {
         }));
     };
     const [pagenumber, setpagenumber] = useState(1);
-    const [fetchedpapers, setfetchedpapers] = useState([]);
     const searchparams = new URLSearchParams();
     const handelSearch = async () => {
-        if (inputOptions.University == undefined) {
+        if (
+            inputOptions.University == undefined ||
+            inputOptions.Universityinput == ""
+        ) {
+            // console.log(inputOptions);
+            setSearchparams();
+            setfetchedpapers([]);
             return;
         }
         Object.keys(inputOptions).map((a) =>
             searchparams.set(a, inputOptions[a]),
         );
         searchparams.set("page", pagenumber);
-        const f = await fetch(
-            `${Baseurl}api/searchpaper?${searchparams.toString()}`,
-            {
-                method: "GET",
-            },
-        );
-        const fr = await f.json();
-        console.log(fr);
-        if (f.ok) {
-            if (fr.length > 0) {
-                setmobileclose(true);
-                setfetchedpapers(fr);
-            } else {
-                Settoastmessage("Try selecting less or different filters");
-            }
-            return;
-        }
+        setSearchparams(searchparams);
     };
     const [showpreview, setshowpreview] = useState("");
     const [signedurls, Setsignedurls] = useState({});
@@ -113,6 +176,12 @@ function Searchsection() {
                         University :{" "}
                     </label>
                     <InputDropdownElement
+                        clear={() => {
+                            setInputOptions((prev) => ({
+                                ...prev,
+                                Universityinput: "",
+                            }));
+                        }}
                         value={inputOptions.Universityinput}
                         Handeluniselect={HandelUniclick}
                         list={dbUniname}
@@ -125,7 +194,7 @@ function Searchsection() {
                     </label>
                     <Dropdown
                         list={
-                            singleUniversityDetails.length != 0
+                            Object.keys(singleUniversityDetails).length != 0
                                 ? Object.keys(singleUniversityDetails)
                                 : []
                         }
@@ -144,7 +213,9 @@ function Searchsection() {
                     </label>
                     <Dropdown
                         list={
-                            inputOptions.Program && inputOptions.Program != ""
+                            inputOptions.Program &&
+                            inputOptions.Program != "" &&
+                            Object.keys(singleUniversityDetails).length != 0
                                 ? Object.keys(
                                       singleUniversityDetails[
                                           inputOptions.Program
@@ -167,7 +238,9 @@ function Searchsection() {
                     </label>
                     <Dropdown
                         list={
-                            inputOptions.Branch && inputOptions.Branch != ""
+                            inputOptions.Branch &&
+                            inputOptions.Branch != "" &&
+                            Object.keys(singleUniversityDetails).length != 0
                                 ? Array.from(
                                       {
                                           length:
@@ -192,7 +265,9 @@ function Searchsection() {
                     </label>
                     <Dropdown
                         list={
-                            inputOptions.Branch && inputOptions.Branch != ""
+                            inputOptions.Branch &&
+                            inputOptions.Branch != "" &&
+                            Object.keys(singleUniversityDetails).length != 0
                                 ? Array.from(
                                       {
                                           length: singleUniversityDetails[
@@ -220,7 +295,9 @@ function Searchsection() {
                     </label>
                     <Dropdown
                         list={
-                            inputOptions.Semester && inputOptions.Semester != ""
+                            inputOptions.Semester &&
+                            inputOptions.Semester != "" &&
+                            Object.keys(singleUniversityDetails).length != 0
                                 ? Array.from(
                                       {
                                           length: 12,
@@ -244,19 +321,19 @@ function Searchsection() {
                     </label>
                     <Dropdown
                         list={
-                            inputOptions.Semester && inputOptions.Semester != ""
+                            inputOptions.Semester &&
+                            inputOptions.Semester != "" &&
+                            Object.keys(singleUniversityDetails).length != 0
                                 ? ["Regular", "Supplementary", "Both"]
                                 : []
                         }
                         value={
-                            inputOptions.Assesmenttype
-                                ? inputOptions.Assesmenttype
-                                : ""
+                            inputOptions.Examtype ? inputOptions.Examtype : ""
                         }
                         Onclick={(e) =>
                             setInputOptions((prev) => ({
                                 ...prev,
-                                Assesmenttype: e.target.innerText,
+                                Examtype: e.target.innerText,
                             }))
                         }
                     />
@@ -268,19 +345,17 @@ function Searchsection() {
                     <Dropdown
                         placeholder={"Not Specified"}
                         list={
-                            inputOptions.Semester && inputOptions.Semester != ""
+                            inputOptions.Semester &&
+                            inputOptions.Semester != "" &&
+                            Object.keys(singleUniversityDetails).length != 0
                                 ? ["Not Specified", "Mid-Sem", "End-Sem"]
                                 : []
                         }
-                        value={
-                            inputOptions.Attempttype
-                                ? inputOptions.Attempttype
-                                : ""
-                        }
+                        value={inputOptions.Semtype ? inputOptions.Semtype : ""}
                         Onclick={(e) =>
                             setInputOptions((prev) => ({
                                 ...prev,
-                                Attempttype: e.target.innerText,
+                                Semtype: e.target.innerText,
                             }))
                         }
                     />
@@ -343,6 +418,13 @@ function Searchsection() {
                                                     a.Filekey,
                                                 );
                                             }
+                                            if (width) {
+                                                window.open(
+                                                    `${signedurls[a._id]?.url}`,
+                                                    "_blank",
+                                                    "noopener,noreferrer",
+                                                );
+                                            }
                                         }}
                                     >
                                         preview
@@ -353,10 +435,12 @@ function Searchsection() {
                             {showpreview == a._id && (
                                 <div className="searchbottom">
                                     {user && user.username ? (
-                                        <iframe
-                                            src={signedurls[a._id]?.url}
-                                            className="FrameS"
-                                        ></iframe>
+                                        width ? null : (
+                                            <iframe
+                                                src={signedurls[a._id]?.url}
+                                                className="FrameS"
+                                            ></iframe>
+                                        )
                                     ) : (
                                         <span>
                                             you have to login to preview or

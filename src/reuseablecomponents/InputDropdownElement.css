@@ -11,6 +11,7 @@
 }
 .inputbtn {
     /* height: 50px; */
+    font-weight: bold;
     padding: 5px;
     border: none;
     border-bottom: 1px solid black;

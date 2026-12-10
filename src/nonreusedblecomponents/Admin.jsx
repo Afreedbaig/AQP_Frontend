@@ -12,7 +12,6 @@ function Admin() {
     const [pdfLinks, setPdfLinks] = useState({});
     const [UnapprovedList, SetList] = useState([]);
     const [showframe, Setshowframe] = useState(false);
-    const [showframe1, Setshowframe1] = useState(false);
     const [pdfLoding, SetpdfLoading] = useState(false);
     const [isEditing, setIsEditing] = useState(false);
     const [editingWhat, setEditingWhat] = useState(null);
@@ -25,15 +24,21 @@ function Admin() {
             headers: { "Content-Type": "application/json" },
         });
         if (unapprovedlist) {
-            console.log(unapprovedlist);
-            SetList(unapprovedlist);
+            if (unapprovedlist.Errmessage) {
+                navigate("/");
+            } else {
+                SetList(unapprovedlist);
+            }
         } else {
             SetList([]);
         }
     };
     const Handelpdfclick = async (clickedPdf) => {
-        if (showframe == true || pdfLinks[clickedPdf._id] != undefined) {
-            return Setshowframe1(!showframe1);
+        if (
+            showframe == clickedPdf._id
+            // pdfLinks[clickedPdf._id] != undefined
+        ) {
+            return Setshowframe("");
         }
         const url = await fetch(`${Baseurl}api/get-pdf-for-preview`, {
             method: "POST",
@@ -44,10 +49,10 @@ function Admin() {
             }),
         });
         const Url = await url.json();
-        console.log(Url);
+        // console.log(Url);
         const id = clickedPdf._id;
-        setPdfLinks((prev) => ({ ...prev, [id]: Url }));
-        Setshowframe1(!showframe1);
+        setPdfLinks((prev) => ({ ...prev, [id]: Url.url }));
+        Setshowframe(clickedPdf._id);
     };
     useEffect(() => {
         if (user == undefined || user == null || user.role != "Admin") {
@@ -80,7 +85,7 @@ function Admin() {
                 const l = [];
                 prev.map((b) => {
                     if (a._id != b._id) {
-                        l.append(b);
+                        l.push(b);
                     }
                 });
                 return l;
@@ -152,58 +157,55 @@ function Admin() {
                                       </button>
                                   </div>
                               </div>
-                              {showframe1 ? (
+                              {showframe == a._id ? (
                                   <div className="showsecondd">
-                                      <div className="LeftData">
-                                          <Editablediv
-                                              {...rowprops}
-                                              a={a}
-                                              name="University"
-                                          />
+                                      <Editablediv
+                                          {...rowprops}
+                                          a={a}
+                                          name="University"
+                                      />
 
-                                          <Editablediv
-                                              {...rowprops}
-                                              a={a}
-                                              name="Program"
-                                          />
+                                      <Editablediv
+                                          {...rowprops}
+                                          a={a}
+                                          name="Program"
+                                      />
 
-                                          <Editablediv
-                                              {...rowprops}
-                                              name="Branch"
-                                              a={a}
-                                          />
-                                          <div>
-                                              <span>Username : </span>
-                                              <span>Affimon</span>
-                                          </div>
+                                      <Editablediv
+                                          {...rowprops}
+                                          name="Branch"
+                                          a={a}
+                                      />
+                                      <div>
+                                          <span>Username : </span>
+                                          <span>Affimon</span>
                                       </div>
-                                      <div className="RightData">
-                                          <Editablediv
-                                              {...rowprops}
-                                              name="Semester"
-                                              a={a}
-                                          />
-                                          <Editablediv
-                                              {...rowprops}
-                                              name="Year"
-                                              a={a}
-                                          />
 
-                                          <Editablediv
-                                              {...rowprops}
-                                              name="Subject"
-                                              a={a}
-                                          />
-                                          <Editablediv
-                                              {...rowprops}
-                                              name="Month"
-                                              a={a}
-                                          />
-                                      </div>
+                                      <Editablediv
+                                          {...rowprops}
+                                          name="Semester"
+                                          a={a}
+                                      />
+                                      <Editablediv
+                                          {...rowprops}
+                                          name="Year"
+                                          a={a}
+                                      />
+
+                                      <Editablediv
+                                          {...rowprops}
+                                          name="Subject"
+                                          a={a}
+                                      />
+                                      <Editablediv
+                                          {...rowprops}
+                                          name="Month"
+                                          a={a}
+                                      />
                                   </div>
                               ) : null}
 
-                              {showframe1 && (
+                              {showframe == a._id && (
                                   <iframe
                                       onLoad={() => SetpdfLoading(false)}
                                       style={{ opacity: pdfLoding ? 0 : 1 }}

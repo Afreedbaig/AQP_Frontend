@@ -198,6 +198,12 @@ function Uploadfile({ refreshPage }) {
                         :
                     </label>
                     <InputDropdownElement
+                        clear={() => {
+                            setformdetails((prev) => ({
+                                ...prev,
+                                UniversityInput: "",
+                            }));
+                        }}
                         value={formdeatils.UniversityInput}
                         change={(e) => {
                             setformdetails((c) => ({

@@ -14,9 +14,8 @@ button {
     width: var(--box-width-admin);
     display: flex;
     flex-direction: column;
-    margin: 20px auto 0;
-    background-color: wheat;
-    padding: 10px 20px;
+    width: 100%;
+    background-color: gray;
 }
 .hihallo {
     text-align: center;
@@ -52,11 +51,17 @@ button {
 }
 
 .showsecondd {
-    display: flex;
-    margin: 10px auto 10px;
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, 1fr);
+    /* margin: 10px auto 10px; */
     background-color: white;
+    justify-items: center;
+    align-items: center;
     border-radius: 10px;
-    padding: 10px;
+    padding: 10px 50px;
+    margin-inline: auto;
+    gap: 20px;
 }
 .LeftData {
     width: 60%;
@@ -72,4 +77,12 @@ button {
     margin: 10px auto;
     width: 90%;
     height: 500px;
+}
+
+@media (width<600px) {
+    .showsecondd {
+        grid-template-columns: repeat(1, 1fr);
+        padding: 5px 20px;
+        justify-items: start;
+    }
 }
