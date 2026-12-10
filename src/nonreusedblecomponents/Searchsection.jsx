@@ -165,6 +165,20 @@ function Searchsection() {
         Setsignedurls((prev) => ({ ...prev, [id]: urlandexpiry }));
     };
     const [mobileclose, setmobileclose] = useState(false);
+    const months = [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December",
+    ];
     return (
         <div>
             <div
@@ -299,19 +313,18 @@ function Searchsection() {
                             inputOptions.Semester &&
                             inputOptions.Semester != "" &&
                             Object.keys(singleUniversityDetails).length != 0
-                                ? Array.from(
-                                      {
-                                          length: 12,
-                                      },
-                                      (_, i) => i + 1,
-                                  )
+                                ? months
                                 : []
                         }
-                        value={inputOptions.Month ? inputOptions.Month : ""}
+                        value={
+                            inputOptions.Month
+                                ? months.indexOf(inputOptions.Month) + 1
+                                : ""
+                        }
                         Onclick={(e) =>
                             setInputOptions((prev) => ({
                                 ...prev,
-                                Month: e.target.innerText,
+                                Month: months.indexOf(e.target.innerText) + 1,
                             }))
                         }
                     />
