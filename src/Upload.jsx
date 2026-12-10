@@ -35,7 +35,7 @@ function Uploadfile({ refreshPage }) {
 
         if (Unii) {
             const res = Unii;
-            Setlistofunis(res);
+            Setlistofunis(res.arr);
         } else {
             Setlistofunis([]);
             Settoastmessage(
@@ -102,7 +102,7 @@ function Uploadfile({ refreshPage }) {
             "Branch",
             "Semester",
             "Year",
-            "Attempttype",
+            "Examtype",
             "Subject",
         ];
         for (let i of reqqq) {
@@ -148,8 +148,8 @@ function Uploadfile({ refreshPage }) {
                             Month: formdeatils.Month,
                             Filekey: fileKey,
                             Subject: formdeatils.Subject,
-                            Attempttype: formdeatils.Attempttype,
-                            Assesmenttype: formdeatils.Assesmenttype,
+                            Examtype: formdeatils.Examtype,
+                            Semtype: formdeatils.Semtype,
                         }),
                     },
                     Settoastmessage,
@@ -328,25 +328,21 @@ function Uploadfile({ refreshPage }) {
                     <Dropdown
                         Onclick={(e) => {
                             if (
-                                formdeatils.Attempttype &&
-                                formdeatils.Attempttype == e.target.innerText
+                                formdeatils.Examtype &&
+                                formdeatils.Examtype == e.target.innerText
                             ) {
                                 setformdetails((prev) => ({
                                     ...prev,
-                                    Attempttype: null,
+                                    Examtype: null,
                                 }));
                             } else {
                                 setformdetails((prev) => ({
                                     ...prev,
-                                    Attempttype: e.target.innerText,
+                                    Examtype: e.target.innerText,
                                 }));
                             }
                         }}
-                        value={
-                            formdeatils.Attempttype
-                                ? formdeatils.Attempttype
-                                : ""
-                        }
+                        value={formdeatils.Examtype ? formdeatils.Examtype : ""}
                         list={["Regular", "Supply", "Both"]}
                     />
                 </div>
@@ -355,25 +351,21 @@ function Uploadfile({ refreshPage }) {
                     <Dropdown
                         Onclick={(e) => {
                             if (
-                                formdeatils.Assesmenttype &&
-                                formdeatils.Assesmenttype == e.target.innerText
+                                formdeatils.Semtype &&
+                                formdeatils.Semtype == e.target.innerText
                             ) {
                                 setformdetails((prev) => ({
                                     ...prev,
-                                    Assesmenttype: null,
+                                    Semtype: null,
                                 }));
                             } else {
                                 setformdetails((prev) => ({
                                     ...prev,
-                                    Assesmenttype: e.target.innerText,
+                                    Semtype: e.target.innerText,
                                 }));
                             }
                         }}
-                        value={
-                            formdeatils.Assesmenttype
-                                ? formdeatils.Assesmenttype
-                                : ""
-                        }
+                        value={formdeatils.Semtype ? formdeatils.Semtype : ""}
                         list={["Mid", "End", "Not Specified"]}
                     />
                 </div>

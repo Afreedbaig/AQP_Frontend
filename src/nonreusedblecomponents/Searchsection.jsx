@@ -17,7 +17,8 @@ function Searchsection() {
         });
         if (getallunis.ok) {
             const res = await getallunis.json();
-            Setdbuniname(res.arr);
+            // console.log(res);
+            Setdbuniname(res);
         } else {
             Setdbuniname([]);
         }
