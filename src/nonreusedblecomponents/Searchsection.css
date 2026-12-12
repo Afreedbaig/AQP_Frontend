@@ -96,11 +96,36 @@
     width: 50%;
     margin: 10px auto 0;
 }
+
+.download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: 8px;
+    border: 1px solid #86efac;
+    background-color: #dcfce7;
+    color: #15803d;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+        background-color 150ms ease,
+        color 150ms ease,
+        border-color 150ms ease;
+}
+.download-btn:hover {
+    background-color: #15803d;
+    border-color: #15803d;
+    color: #ffffff;
+}
+
 @media (width<600px) {
     .Searchres {
         width: 90%;
     }
-
+    .download-btn {
+        padding: 0.25rem 0.25rem;
+    }
     .mobilelist {
         display: block;
         width: 90%;

@@ -495,7 +495,10 @@ function Searchsection() {
                                     >
                                         preview
                                     </span>
-                                    <button onClick={() => Handeldownload(a)}>
+                                    <button
+                                        onClick={() => Handeldownload(a)}
+                                        className="download-btn"
+                                    >
                                         download
                                     </button>
                                 </div>
