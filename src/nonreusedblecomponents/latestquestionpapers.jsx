@@ -4,20 +4,8 @@ import Baseurl from "../url";
 
 function LatestQps({ show }) {
     const [latestP, setLatestP] = useState([]);
-    const fetchdbdata = async () => {
-        const db = await fetch("http://localhost:3001/api/latestpapers", {
-            method: "GET",
-            headers: { "Content-Type": "application/json" },
-        });
-        if (db.ok) {
-            const jsondb = await db.json();
-            console.log(jsondb);
-            setLatestP([...jsondb, ...jsondb]);
-        }
-    };
     useEffect(() => {
         let active = true;
-
         async function fetchdbdata() {
             const db = await fetch(`${Baseurl}api/latestpapers`, {
                 method: "GET",
@@ -25,7 +13,8 @@ function LatestQps({ show }) {
             });
             if (db.ok && active) {
                 const jsondb = await db.json();
-                setLatestP([...jsondb, ...jsondb]);
+                console.log(jsondb);
+                setLatestP([...jsondb]);
             }
         }
 
@@ -40,14 +29,20 @@ function LatestQps({ show }) {
     return (
         <>
             <div className="mar">
-                <p>Latest Question Papers:</p>
-                <div className="slideholder">
-                    <div className="latestqpmain">
+                <p className="latestp">Latest Question Papers</p>
+                <div className="Latestqpgroupsholder">
+                    <div className="group">
                         {latestP.map((a, idx) => (
-                            <div className="Card" key={`${idx}`}>
-                                {" "}
+                            <p className="card" key={idx}>
                                 {a}
-                            </div>
+                            </p>
+                        ))}
+                    </div>
+                    <div className="group">
+                        {latestP.map((a, idx) => (
+                            <p className="card" key={idx + latestP.length}>
+                                {a}
+                            </p>
                         ))}
                     </div>
                 </div>

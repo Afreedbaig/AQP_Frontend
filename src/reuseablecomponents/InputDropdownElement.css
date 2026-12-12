@@ -1,6 +1,6 @@
 .WRAP {
     display: flex;
-    width: 220px;
+    /* width: 220px; */
     position: relative;
 }
 .WRAP:active,
@@ -20,7 +20,7 @@
 .WRAP > input {
     width: 100%;
 
-    padding: 2px;
+    padding: 3px;
 }
 .Drop {
     background-color: white;

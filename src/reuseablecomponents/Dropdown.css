@@ -1,17 +1,34 @@
 .ddwrap {
     display: flex;
     align-items: center;
+
     justify-content: space-between;
     background-color: white;
     position: relative;
-    width: 220px;
+    border: 1px solid black;
+    /* width: 220px; */
     text-align: center;
     padding: 3px;
-    border: 1px black solid;
     border-radius: 10px;
     cursor: pointer;
     user-select: none;
 }
+
+/* .purple {
+    background-color: #f2e5ff;
+    border: 2px solid #bd98d6;
+}
+.green {
+    background-color: #ccf9f2;
+    border: 2px solid #82cdcd;
+} */
+.yellow {
+}
+.red {
+}
+.blue {
+}
+
 .ddwrap:hover,
 .ddwrap:active {
     border-color: var(--accent-primary);

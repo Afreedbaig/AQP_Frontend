@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import Baseurl from "../url.js";
 import { useSearchParams } from "react-router-dom";
 function Searchsection() {
+    const [mobileclose, setmobileclose] = useState(false);
     const [Searchparam, setSearchparams] = useSearchParams();
     const [dbUniname, Setdbuniname] = useState([]);
     const [fetchedpapers, setfetchedpapers] = useState([]);
@@ -17,7 +18,6 @@ function Searchsection() {
         });
         if (getallunis.ok) {
             const res = await getallunis.json();
-            // console.log(res);
             Setdbuniname(res);
         } else {
             Setdbuniname([]);
@@ -28,10 +28,9 @@ function Searchsection() {
     }, []);
     useEffect(() => {
         const University = Searchparam.get("University");
-        if (University == undefined || dbUniname.includes(University) != true) {
+        if (University == null || dbUniname.includes(University) != true) {
             setInputOptions({
                 Universityinput: "",
-                Assesmenttype: "Not Specified",
             });
             return;
         }
@@ -42,7 +41,8 @@ function Searchsection() {
         const Month = Searchparam.get("Month");
         const Examtype = Searchparam.get("Examtype");
         const Semtype = Searchparam.get("Semtype");
-        const Endobj = {
+        const Page = Searchparam.get("Page");
+        const endobj = {
             University,
             Program,
             Branch,
@@ -52,10 +52,22 @@ function Searchsection() {
             Examtype,
             Semtype,
         };
+
+        const Endobj = Object.fromEntries(
+            Object.entries(endobj).filter(([_, value]) => value != null),
+        );
+        console.log(Endobj);
         const searchdata = new URLSearchParams();
         Object.keys(Endobj).map((a) => {
-            if (Endobj[a]) searchdata.set(a, Endobj[a]);
+            searchdata.set(a, Endobj[a]);
         });
+        if (Page == null || parseInt(Page) == NaN) {
+            searchdata.set("Page", 1);
+            setpagenumber(1);
+        } else {
+            searchdata.set("Page", Page);
+            setpagenumber(parseInt(Page));
+        }
         const sendSearchreq = async () => {
             const f = await fetch(
                 `${Baseurl}api/searchpaper?${searchdata.toString()}`,
@@ -64,32 +76,32 @@ function Searchsection() {
                 },
             );
             const databack = await f.json();
-            if (f.ok && databack && databack.length > 0) {
+            if (f.ok && databack && databack.total > 0) {
                 if (Object.keys(singleUniversityDetails).length == 0) {
                     getSingleUniversityDetails(University);
                 }
-                setfetchedpapers(databack);
+                settotalqps(databack.total);
+                setfetchedpapers(databack.arr);
+                console.log(databack.arr);
                 Object.keys(Endobj).map((a) => {
-                    if (Endobj[a] != null) {
-                        setInputOptions((prev) => ({
-                            ...prev,
-                            [a]: Endobj[a],
-                        }));
-                    }
+                    setInputOptions((prev) => ({
+                        ...prev,
+                        [a]: Endobj[a],
+                    }));
                 });
-                // console.log(Endobj);
                 setInputOptions((prev) => {
-                    // console.log(prev);
                     return {
                         ...prev,
                         Universityinput: University,
                     };
                 });
+                setmobileclose(true);
             } else {
                 Settoastmessage("No papers found. try with less filters.");
                 if (fetchedpapers.length > 0) {
                     setfetchedpapers([]);
                 }
+                setmobileclose(false);
             }
         };
         sendSearchreq();
@@ -109,8 +121,12 @@ function Searchsection() {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ uniname: name }),
         });
+        const response = await singleUniversity.json();
+        if (response.Errmessage) {
+            Settoastmessage(response.Errmessage);
+            setSingleUniversityDetails([]);
+        }
         if (singleUniversity.ok) {
-            const response = await singleUniversity.json();
             setSingleUniversityDetails(response[0]);
         }
     }
@@ -128,20 +144,21 @@ function Searchsection() {
         }));
     };
     const [pagenumber, setpagenumber] = useState(1);
-    const searchparams = new URLSearchParams();
+    const [totalqps, settotalqps] = useState();
     const handelSearch = async () => {
+        const searchparams = new URLSearchParams();
+
         if (
             inputOptions.University == undefined ||
             inputOptions.Universityinput == ""
         ) {
-            // console.log(inputOptions);
             setSearchparams();
             setfetchedpapers([]);
             return;
         }
-        Object.keys(inputOptions).map((a) =>
-            searchparams.set(a, inputOptions[a]),
-        );
+        Object.keys(inputOptions).map((a) => {
+            if (a != "Universityinput") searchparams.set(a, inputOptions[a]);
+        });
         searchparams.set("page", pagenumber);
         setSearchparams(searchparams);
     };
@@ -152,6 +169,7 @@ function Searchsection() {
             return;
         }
         if (signedurls[id] && signedurls[id].expiresIn < Date.now()) {
+            setshowpreview((prev) => (prev == id ? "" : id));
             return;
         }
 
@@ -163,8 +181,9 @@ function Searchsection() {
         });
         const urlandexpiry = prevurl;
         Setsignedurls((prev) => ({ ...prev, [id]: urlandexpiry }));
+        setshowpreview((prev) => (prev == id ? "" : id));
     };
-    const [mobileclose, setmobileclose] = useState(false);
+    console.log(mobileclose);
     const months = [
         "January",
         "February",
@@ -220,6 +239,7 @@ function Searchsection() {
                                 Program: e.target.innerText,
                             }))
                         }
+                        color="purple"
                     />
                 </div>
                 <div>
@@ -388,22 +408,21 @@ function Searchsection() {
             </div>
             {mobileclose && (
                 <div className="mobilelist">
+                    <span> Showing results :</span>
                     {Object.keys(inputOptions).map((a) => {
                         if (a != "Universityinput") {
                             return (
-                                <>
-                                    <span>
-                                        {a} : {inputOptions[a]}
-                                    </span>
-                                    <br />
-                                </>
+                                <span>
+                                    {" "}
+                                    {a} : {inputOptions[a]} ,
+                                </span>
                             );
                         }
                     })}
                     <br />
                     <span
                         onClick={() => setmobileclose(false)}
-                        style={{ fontWeight: "bold" }}
+                        style={{ fontWeight: "bold", cursor: "pointer" }}
                     >
                         Edit Filters
                     </span>
@@ -413,7 +432,7 @@ function Searchsection() {
             {fetchedpapers.length > 0 && (
                 <div className="Searchres">
                     {fetchedpapers.map((a) => (
-                        <div className="searchrescard" key={a.Name}>
+                        <div className="searchrescard" key={a._id}>
                             <div className="searchtop">
                                 <span className="searchname">{a.Name}</span>
                                 <div className="searchcardinnerdiv">
@@ -423,14 +442,13 @@ function Searchsection() {
                                             userSelect: "none",
                                         }}
                                         onClick={() => {
-                                            setshowpreview((prev) =>
-                                                prev == a._id ? "" : a._id,
-                                            );
                                             if (showpreview != a._id) {
                                                 handelPreviewclick(
                                                     a._id,
                                                     a.Filekey,
                                                 );
+                                            } else {
+                                                setshowpreview("");
                                             }
                                             if (width) {
                                                 window.open(
@@ -465,6 +483,42 @@ function Searchsection() {
                             )}
                         </div>
                     ))}
+                    <div>
+                        <button
+                            style={{
+                                display: pagenumber == 1 ? "none" : "inline",
+                            }}
+                            onClick={() => {
+                                setpagenumber(pagenumber - 1);
+                                setSearchparams((prev) => {
+                                    const next = new URLSearchParams(prev);
+                                    next.set("Page", String(pagenumber - 1));
+                                    return next;
+                                });
+                            }}
+                        >
+                            prev
+                        </button>{" "}
+                        <span>{pagenumber}</span>{" "}
+                        <button
+                            style={{
+                                display:
+                                    pagenumber * 5 > totalqps
+                                        ? "none"
+                                        : "inline",
+                            }}
+                            onClick={() => {
+                                // setpagenumber(pagenumber + 1);
+                                setSearchparams((prev) => {
+                                    const next = new URLSearchParams(prev);
+                                    next.set("Page", String(pagenumber + 1));
+                                    return next;
+                                });
+                            }}
+                        >
+                            Next
+                        </button>
+                    </div>
                 </div>
             )}
             {<LatestQps show={fetchedpapers.length} />}

@@ -15,7 +15,7 @@
 }
 
 .navmaindiv {
-    background-color: var(--bg-surface);
+    /* background-color: var(--bg-surface); */
     display: flex;
     padding: 4px 20px;
     align-items: center;

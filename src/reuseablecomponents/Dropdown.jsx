@@ -1,7 +1,7 @@
 import "./Dropdown.css";
 import { useRef, useState, useEffect } from "react";
 
-function Dropdown({ list, Onclick, value, placeholder }) {
+function Dropdown({ list, Onclick, value, placeholder, color }) {
     const [openDrop, setOpenDrop] = useState(false);
     const dropdownRef = useRef(null);
     useEffect(() => {
@@ -20,9 +20,10 @@ function Dropdown({ list, Onclick, value, placeholder }) {
             document.removeEventListener("pointerdown", handleClickOutside);
         };
     }, []);
+    // console.log(color);
     return (
         <div
-            className="ddwrap"
+            className={color ? "ddwrap " + color : "ddwrap"}
             onClick={() => {
                 setOpenDrop(!openDrop);
             }}
