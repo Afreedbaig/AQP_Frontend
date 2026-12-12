@@ -11,8 +11,8 @@ function LatestQps({ show }) {
                 method: "GET",
                 headers: { "Content-Type": "application/json" },
             });
+            const jsondb = await db.json();
             if (db.ok && active) {
-                const jsondb = await db.json();
                 console.log(jsondb);
                 setLatestP([...jsondb]);
             }

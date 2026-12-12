@@ -56,7 +56,7 @@ function Searchsection() {
         const Endobj = Object.fromEntries(
             Object.entries(endobj).filter(([_, value]) => value != null),
         );
-        console.log(Endobj);
+        // console.log(Endobj);
         const searchdata = new URLSearchParams();
         Object.keys(Endobj).map((a) => {
             searchdata.set(a, Endobj[a]);
@@ -82,7 +82,7 @@ function Searchsection() {
                 }
                 settotalqps(databack.total);
                 setfetchedpapers(databack.arr);
-                console.log(databack.arr);
+                // console.log(databack.arr);
                 Object.keys(Endobj).map((a) => {
                     setInputOptions((prev) => ({
                         ...prev,
@@ -165,25 +165,29 @@ function Searchsection() {
     const [showpreview, setshowpreview] = useState("");
     const [signedurls, Setsignedurls] = useState({});
     const handelPreviewclick = async (id, filekey) => {
-        if (!(user && user.username)) {
-            return;
-        }
         if (signedurls[id] && signedurls[id].expiresIn < Date.now()) {
-            setshowpreview((prev) => (prev == id ? "" : id));
+            if (width && user && user.username) {
+                window.open(
+                    `${signedurls[id]?.url}`,
+                    "_blank",
+                    "noopener,noreferrer",
+                );
+            }
             return;
         }
-
-        const prevurl = await helper(`${Baseurl}api/get-pdf-for-preview`, {
-            method: "post",
-            headers: { "Content-Type": "application/json" },
-            credentials: "include",
-            body: JSON.stringify({ Filekey: filekey }),
-        });
-        const urlandexpiry = prevurl;
-        Setsignedurls((prev) => ({ ...prev, [id]: urlandexpiry }));
+        if (user && user.username) {
+            const prevurl = await helper(`${Baseurl}api/get-pdf-for-preview`, {
+                method: "post",
+                headers: { "Content-Type": "application/json" },
+                credentials: "include",
+                body: JSON.stringify({ Filekey: filekey }),
+            });
+            const urlandexpiry = prevurl;
+            Setsignedurls((prev) => ({ ...prev, [id]: urlandexpiry }));
+        }
         setshowpreview((prev) => (prev == id ? "" : id));
     };
-    console.log(mobileclose);
+    // console.log(mobileclose);
     const months = [
         "January",
         "February",
@@ -198,6 +202,43 @@ function Searchsection() {
         "November",
         "December",
     ];
+    const Handeldownload = async (a) => {
+        if (!(user && user.username)) {
+            return Settoastmessage("Please login to download the file");
+        }
+        if (signedurls[a._id] && signedurls[a._id].expiresIn > Date.now()) {
+            // console.log("hi");
+            const res = await fetch(signedurls[a._id].url);
+            const blob = await res.blob();
+            const bloburl = window.URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = bloburl;
+            link.download = `qestinoEra-${a.Name}-.pdf`;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            window.URL.revokeObjectURL(bloburl);
+        } else {
+            const prevurl = await helper(`${Baseurl}api/get-pdf-for-preview`, {
+                method: "post",
+                headers: { "Content-Type": "application/json" },
+                credentials: "include",
+                body: JSON.stringify({ Filekey: a.Filekey }),
+            });
+            const urlandexpiry = prevurl;
+            Setsignedurls((prev) => ({ ...prev, [a._id]: urlandexpiry }));
+            const res = await fetch(prevurl.url);
+            const blob = await res.blob();
+            const bloburl = window.URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = bloburl;
+            link.download = `qestinoEra-${a.Name}-.pdf`;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            window.URL.revokeObjectURL(bloburl);
+        }
+    };
     return (
         <div>
             <div
@@ -450,18 +491,13 @@ function Searchsection() {
                                             } else {
                                                 setshowpreview("");
                                             }
-                                            if (width) {
-                                                window.open(
-                                                    `${signedurls[a._id]?.url}`,
-                                                    "_blank",
-                                                    "noopener,noreferrer",
-                                                );
-                                            }
                                         }}
                                     >
                                         preview
                                     </span>
-                                    <button>download</button>
+                                    <button onClick={() => Handeldownload(a)}>
+                                        download
+                                    </button>
                                 </div>
                             </div>
                             {showpreview == a._id && (
