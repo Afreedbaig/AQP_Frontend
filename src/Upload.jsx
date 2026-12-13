@@ -7,7 +7,15 @@ import { useNavigate } from "react-router-dom";
 import helper from "./helper.js";
 import InputDropdownElement from "./reuseablecomponents/InputDropdownElement.jsx";
 import Dropdown from "./reuseablecomponents/Dropdown.jsx";
+import { Document, Page, pdfjs } from "react-pdf";
+import "react-pdf/dist/Page/TextLayer.css";
+import "react-pdf/dist/Page/AnnotationLayer.css";
+import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
+pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
 function Uploadfile({ refreshPage }) {
+    const [mobwidth, setmobwidth] = useState(
+        window.matchMedia("(max-width:600px)").matches,
+    );
     const { user, Settoastmessage } = useAuth();
     const navigate = useNavigate();
     const [dbdata, setdbdata] = useState([]);
@@ -21,6 +29,7 @@ function Uploadfile({ refreshPage }) {
     const [uploading, setUploading] = useState(false);
     // console.log(dbdata);
     const unilistcollector = async () => {
+        setmobwidth(window.matchMedia("(max-width:600px)").matches);
         if (user == null || user.username == undefined) {
             navigate("/");
         }
@@ -32,7 +41,6 @@ function Uploadfile({ refreshPage }) {
             },
             Settoastmessage,
         );
-
         if (Unii) {
             const res = Unii;
             Setlistofunis(res.arr);
@@ -185,6 +193,10 @@ function Uploadfile({ refreshPage }) {
         "November",
         "December",
     ];
+    const [pdfpagenumber, Setpdfpagenumber] = useState();
+    const onDocumentLoadSuccess = ({ numPages: total }) => {
+        Setpdfpagenumber(total);
+    };
     return (
         <>
             <Navbar />
@@ -498,13 +510,42 @@ function Uploadfile({ refreshPage }) {
                 </button>
             </div>
 
-            {previewurl ? (
+            {previewurl && !mobwidth && (
                 <iframe
                     src={previewurl}
                     title="pdf preview"
                     className="Iframe"
                 />
-            ) : null}
+            )}
+            {previewurl && mobwidth && (
+                <div className="mobileFramediv">
+                    <Document
+                        className="mobIframe"
+                        file={previewurl}
+                        onLoadSuccess={onDocumentLoadSuccess}
+                        loading={<p>Loading PDF...</p>}
+                        error={
+                            <p>
+                                Failed to load PDF. Check the file URL or CORS
+                                headers.
+                            </p>
+                        }
+                    >
+                        {pdfpagenumber &&
+                            Array.from({ length: pdfpagenumber }, (_, idx) => {
+                                return (
+                                    <Page
+                                        key={`${idx + 1}`}
+                                        pageNumber={idx + 1}
+                                        scale={0.6}
+                                        renderTextLayer={true}
+                                        renderAnnotationLayer={true}
+                                    ></Page>
+                                );
+                            })}
+                    </Document>
+                </div>
+            )}
 
             <div className="sub">
                 <button
