@@ -538,9 +538,7 @@ function Uploadfile({ refreshPage }) {
                                         className={"Pageee"}
                                         key={`${idx + 1}`}
                                         pageNumber={idx + 1}
-                                        scale={0.6}
-                                        renderTextLayer={true}
-                                        renderAnnotationLayer={true}
+                                        scale={0.5}
                                     ></Page>
                                 );
                             })}

@@ -78,9 +78,9 @@
         max-height: 400px;
         overflow-x: scroll;
         width: 100%;
-        overflow: hidden;
+        overflow-x: hidden;
     }
     .react-pdf__Page__canvas {
-        width: 100%;
+        width: 100% !important;
     }
 }
