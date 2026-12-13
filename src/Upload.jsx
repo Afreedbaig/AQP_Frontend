@@ -535,6 +535,7 @@ function Uploadfile({ refreshPage }) {
                             Array.from({ length: pdfpagenumber }, (_, idx) => {
                                 return (
                                     <Page
+                                        className={"Pageee"}
                                         key={`${idx + 1}`}
                                         pageNumber={idx + 1}
                                         scale={0.6}

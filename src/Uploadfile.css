@@ -14,7 +14,7 @@
 .subb {
     display: flex;
     flex-direction: column;
-    width: 220px;
+    width: 100%;
 }
 
 .r4 {
@@ -77,5 +77,10 @@
     .mobIframe {
         max-height: 400px;
         overflow-x: scroll;
+        width: 100%;
+        overflow: hidden;
+    }
+    .react-pdf__Page__canvas {
+        width: 100%;
     }
 }
