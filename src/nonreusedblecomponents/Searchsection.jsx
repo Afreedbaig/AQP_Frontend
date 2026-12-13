@@ -202,41 +202,53 @@ function Searchsection() {
         "November",
         "December",
     ];
+    const [btndownloading, setbtndownloading] = useState(false);
     const Handeldownload = async (a) => {
         if (!(user && user.username)) {
             return Settoastmessage("Please login to download the file");
         }
-        if (signedurls[a._id] && signedurls[a._id].expiresIn > Date.now()) {
-            // console.log("hi");
-            const res = await fetch(signedurls[a._id].url);
-            const blob = await res.blob();
-            const bloburl = window.URL.createObjectURL(blob);
-            const link = document.createElement("a");
-            link.href = bloburl;
-            link.download = `qestinoEra-${a.Name}-.pdf`;
-            document.body.appendChild(link);
-            link.click();
-            link.remove();
-            window.URL.revokeObjectURL(bloburl);
-        } else {
-            const prevurl = await helper(`${Baseurl}api/get-pdf-for-preview`, {
-                method: "post",
-                headers: { "Content-Type": "application/json" },
-                credentials: "include",
-                body: JSON.stringify({ Filekey: a.Filekey }),
-            });
-            const urlandexpiry = prevurl;
-            Setsignedurls((prev) => ({ ...prev, [a._id]: urlandexpiry }));
-            const res = await fetch(prevurl.url);
-            const blob = await res.blob();
-            const bloburl = window.URL.createObjectURL(blob);
-            const link = document.createElement("a");
-            link.href = bloburl;
-            link.download = `qestinoEra-${a.Name}-.pdf`;
-            document.body.appendChild(link);
-            link.click();
-            link.remove();
-            window.URL.revokeObjectURL(bloburl);
+        setbtndownloading(true);
+        Settoastmessage("Downloading please wait....");
+        try {
+            if (signedurls[a._id] && signedurls[a._id].expiresIn > Date.now()) {
+                // console.log("hi");
+                const res = await fetch(signedurls[a._id].url);
+                const blob = await res.blob();
+                const bloburl = window.URL.createObjectURL(blob);
+                const link = document.createElement("a");
+                link.href = bloburl;
+                link.download = `qestinoEra-${a.Name}-.pdf`;
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                window.URL.revokeObjectURL(bloburl);
+            } else {
+                const prevurl = await helper(
+                    `${Baseurl}api/get-pdf-for-preview`,
+                    {
+                        method: "post",
+                        headers: { "Content-Type": "application/json" },
+                        credentials: "include",
+                        body: JSON.stringify({ Filekey: a.Filekey }),
+                    },
+                );
+                const urlandexpiry = prevurl;
+                Setsignedurls((prev) => ({ ...prev, [a._id]: urlandexpiry }));
+                const res = await fetch(prevurl.url);
+                const blob = await res.blob();
+                const bloburl = window.URL.createObjectURL(blob);
+                const link = document.createElement("a");
+                link.href = bloburl;
+                link.download = `qestinoEra-${a.Name}-.pdf`;
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                window.URL.revokeObjectURL(bloburl);
+            }
+        } catch (error) {
+            Settoastmessage("An error while occured please try again");
+        } finally {
+            setbtndownloading(false);
         }
     };
     return (
@@ -496,6 +508,7 @@ function Searchsection() {
                                         preview
                                     </span>
                                     <button
+                                        disabled={btndownloading}
                                         onClick={() => Handeldownload(a)}
                                         className="download-btn"
                                     >
