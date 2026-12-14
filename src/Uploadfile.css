@@ -44,6 +44,9 @@
     place-items: center;
     z-index: 999;
 }
+.loading-overlay > img {
+    width: 100px;
+}
 
 .subbmob {
     width: 100%;

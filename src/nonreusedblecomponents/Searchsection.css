@@ -119,7 +119,25 @@
     color: #ffffff;
 }
 
+.Loadingele {
+    position: fixed;
+    display: flex;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    margin: auto;
+    justify-content: center;
+    align-items: center;
+}
+.Loadingele > img {
+    width: 20%;
+    border-radius: 33%;
+}
+
 @media (width<600px) {
+    .Loadingele > img {
+        width: 50%;
+        border-radius: 33%;
+    }
     .Searchres {
         width: 90%;
     }

@@ -27,11 +27,15 @@ function Searchsection() {
         fetchuninames();
     }, []);
     useEffect(() => {
+        setIsLoading(true);
         const University = Searchparam.get("University");
         if (University == null || dbUniname.includes(University) != true) {
             setInputOptions({
                 Universityinput: "",
             });
+            setfetchedpapers([]);
+            setmobileclose(false);
+            setIsLoading(false);
             return;
         }
         const Program = Searchparam.get("Program");
@@ -105,6 +109,7 @@ function Searchsection() {
             }
         };
         sendSearchreq();
+        setIsLoading(false);
     }, [Searchparam.toString(), dbUniname]);
 
     const { Settoastmessage, user } = useAuth();
@@ -146,13 +151,14 @@ function Searchsection() {
     const [totalqps, settotalqps] = useState();
     const handelSearch = async () => {
         const searchparams = new URLSearchParams();
-
+        setIsLoading(true);
         if (
             inputOptions.University == undefined ||
             inputOptions.Universityinput == ""
         ) {
             setSearchparams();
             setfetchedpapers([]);
+            setIsLoading(false);
             return;
         }
         Object.keys(inputOptions).map((a) => {
@@ -160,6 +166,7 @@ function Searchsection() {
         });
         searchparams.set("page", pagenumber);
         setSearchparams(searchparams);
+        setIsLoading(false);
     };
     const [showpreview, setshowpreview] = useState("");
     const [signedurls, Setsignedurls] = useState({});
@@ -250,6 +257,8 @@ function Searchsection() {
             setbtndownloading(false);
         }
     };
+    const [Isloading, setIsLoading] = useState(true);
+    console.log(Isloading);
     return (
         <div>
             <div
@@ -488,7 +497,6 @@ function Searchsection() {
                     </span>
                 </div>
             )}
-
             {fetchedpapers.length > 0 && (
                 <div className="Searchres">
                     {fetchedpapers.map((a) => (
@@ -581,6 +589,11 @@ function Searchsection() {
                 </div>
             )}
             {<LatestQps show={fetchedpapers.length} />}
+            {Isloading && (
+                <div className="Loadingele">
+                    <img src="/Lemme Think GIF.gif" alt="" />
+                </div>
+            )}
         </div>
     );
 }

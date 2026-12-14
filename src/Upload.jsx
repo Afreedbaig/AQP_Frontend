@@ -565,7 +565,7 @@ function Uploadfile({ refreshPage }) {
 
             {uploading && (
                 <div className="loading-overlay">
-                    <p style={{ color: "white" }}>Uploading PDF...</p>
+                    <img src="/Lemme Think GIF.gif" alt="" />
                 </div>
             )}
         </>
