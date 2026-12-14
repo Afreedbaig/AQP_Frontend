@@ -109,7 +109,6 @@ function Searchsection() {
 
     const { Settoastmessage, user } = useAuth();
     const width = window.matchMedia("(max-width:600px)").matches;
-
     const [inputOptions, setInputOptions] = useState({
         Universityinput: "",
     });
@@ -165,10 +164,11 @@ function Searchsection() {
     const [showpreview, setshowpreview] = useState("");
     const [signedurls, Setsignedurls] = useState({});
     const handelPreviewclick = async (id, filekey) => {
-        if (signedurls[id] && signedurls[id].expiresIn < Date.now()) {
+        console.log("hi", signedurls[id]);
+        if (signedurls[id] && signedurls[id].expiresIn > Date.now()) {
             if (width && user && user.username) {
                 window.open(
-                    `${signedurls[id]?.url}`,
+                    `${signedurls[id].url}`,
                     "_blank",
                     "noopener,noreferrer",
                 );
@@ -187,7 +187,6 @@ function Searchsection() {
         }
         setshowpreview((prev) => (prev == id ? "" : id));
     };
-    // console.log(mobileclose);
     const months = [
         "January",
         "February",
@@ -265,8 +264,8 @@ function Searchsection() {
                     <InputDropdownElement
                         clear={() => {
                             setInputOptions((prev) => ({
-                                ...prev,
                                 Universityinput: "",
+                                University: "",
                             }));
                         }}
                         value={inputOptions.Universityinput}
@@ -280,8 +279,10 @@ function Searchsection() {
                         program :{" "}
                     </label>
                     <Dropdown
+                        img={"/graduation-cap.png"}
                         list={
-                            Object.keys(singleUniversityDetails).length != 0
+                            Object.keys(singleUniversityDetails).length != 0 &&
+                            inputOptions.University
                                 ? Object.keys(singleUniversityDetails)
                                 : []
                         }
@@ -300,6 +301,7 @@ function Searchsection() {
                         branch :{" "}
                     </label>
                     <Dropdown
+                        img={"/academic-research.png"}
                         list={
                             inputOptions.Program &&
                             inputOptions.Program != "" &&
@@ -325,6 +327,7 @@ function Searchsection() {
                         year:{" "}
                     </label>
                     <Dropdown
+                        img={"/years.png"}
                         list={
                             inputOptions.Branch &&
                             inputOptions.Branch != "" &&
@@ -352,6 +355,7 @@ function Searchsection() {
                         semester :
                     </label>
                     <Dropdown
+                        img={"/program.png"}
                         list={
                             inputOptions.Branch &&
                             inputOptions.Branch != "" &&
@@ -382,6 +386,7 @@ function Searchsection() {
                         Month :{" "}
                     </label>
                     <Dropdown
+                        img={"/month.png"}
                         list={
                             inputOptions.Semester &&
                             inputOptions.Semester != "" &&
@@ -407,6 +412,7 @@ function Searchsection() {
                         Exam Type :
                     </label>
                     <Dropdown
+                        img={"/education.png"}
                         list={
                             inputOptions.Semester &&
                             inputOptions.Semester != "" &&
@@ -430,6 +436,7 @@ function Searchsection() {
                         Sem Type :
                     </label>
                     <Dropdown
+                        img={"/programs.png"}
                         placeholder={"Not Specified"}
                         list={
                             inputOptions.Semester &&

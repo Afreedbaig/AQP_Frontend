@@ -203,7 +203,8 @@ function UserProfile() {
                     <span
                         style={{ cursor: "pointer", marginRight: "10px" }}
                         onClick={() => {
-                            navigate("/leaderboard");
+                            // navigate("/leaderboard");
+                            Settoastmessage("Under construction..");
                         }}
                     >
                         Leaderboard

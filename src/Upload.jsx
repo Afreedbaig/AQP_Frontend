@@ -236,6 +236,7 @@ function Uploadfile({ refreshPage }) {
                         :{" "}
                     </label>
                     <Dropdown
+                        img={"/graduation-cap.png"}
                         Onclick={(e) => {
                             if (
                                 formdeatils.Program &&
@@ -269,6 +270,7 @@ function Uploadfile({ refreshPage }) {
                     </label>
 
                     <Dropdown
+                        img={"/academic-research.png"}
                         Onclick={(e) => {
                             if (
                                 formdeatils.Branch &&
@@ -304,6 +306,7 @@ function Uploadfile({ refreshPage }) {
                     </label>
 
                     <Dropdown
+                        img={"/program.png"}
                         Onclick={(e) => {
                             if (
                                 formdeatils.Semester &&
@@ -338,6 +341,7 @@ function Uploadfile({ refreshPage }) {
                 <div>
                     <label htmlFor="Reg">Exam-Type :</label>
                     <Dropdown
+                        img={"/education.png"}
                         Onclick={(e) => {
                             if (
                                 formdeatils.Examtype &&
@@ -361,6 +365,7 @@ function Uploadfile({ refreshPage }) {
                 <div>
                     <label htmlFor="Reg">Sem-Type :</label>
                     <Dropdown
+                        img={"/programs.png"}
                         Onclick={(e) => {
                             if (
                                 formdeatils.Semtype &&
@@ -384,6 +389,7 @@ function Uploadfile({ refreshPage }) {
                 <div>
                     <label htmlFor="Month">Exam Month : </label>
                     <Dropdown
+                        img={"/month.png"}
                         Onclick={(e) => {
                             if (
                                 formdeatils.Month &&
@@ -421,6 +427,7 @@ function Uploadfile({ refreshPage }) {
                     </label>
 
                     <Dropdown
+                        img={"/years.png"}
                         Onclick={(e) => {
                             if (
                                 formdeatils.Year &&
@@ -538,7 +545,7 @@ function Uploadfile({ refreshPage }) {
                                         className={"Pageee"}
                                         key={`${idx + 1}`}
                                         pageNumber={idx + 1}
-                                        scale={0.5}
+                                        scale={1}
                                     ></Page>
                                 );
                             })}

@@ -5,7 +5,7 @@ import { useState } from "react";
 
 function Navbar() {
     const navigate = useNavigate();
-    const { user, logout } = useAuth();
+    const { user, logout, Settoastmessage } = useAuth();
 
     const [Showdrop, Setshowdrop] = useState(false);
     return (
@@ -31,7 +31,8 @@ function Navbar() {
                 <div className="rightnav">
                     <span
                         onClick={() => {
-                            navigate("/leaderboard");
+                            // navigate("/leaderboard");
+                            Settoastmessage("Under construction...");
                         }}
                     >
                         Leaderboard
@@ -82,14 +83,14 @@ function Navbar() {
                             >
                                 upload
                             </span>
-                            <span
+                            {/* <span
                                 onClick={() => {
                                     navigate("/leaderboard");
                                     Setshowdrop(false);
                                 }}
                             >
                                 leaderboard
-                            </span>
+                            </span> */}
                         </div>
                     )}
                 </div>

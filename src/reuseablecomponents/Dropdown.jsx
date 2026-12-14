@@ -1,7 +1,7 @@
 import "./Dropdown.css";
 import { useRef, useState, useEffect } from "react";
 
-function Dropdown({ list, Onclick, value, placeholder, color }) {
+function Dropdown({ list, Onclick, value, placeholder, color, img }) {
     const [openDrop, setOpenDrop] = useState(false);
     const dropdownRef = useRef(null);
     useEffect(() => {
@@ -29,13 +29,16 @@ function Dropdown({ list, Onclick, value, placeholder, color }) {
             }}
             ref={dropdownRef}
         >
-            <span>
-                {value != ""
-                    ? value
-                    : placeholder
-                      ? placeholder
-                      : "Click to open Dropdown"}
-            </span>
+            <div style={{ display: "flex", alignItems: "center" }}>
+                <img src={img} alt="no img" className="dropdownimgg" />
+                <span>
+                    {value != ""
+                        ? value
+                        : placeholder
+                          ? placeholder
+                          : "Click to open Dropdown"}
+                </span>
+            </div>
             <img
                 src="/drop.svg"
                 className={openDrop ? "dropimg open" : "dropimg"}

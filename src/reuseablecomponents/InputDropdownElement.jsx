@@ -22,8 +22,10 @@ function InputDropdownElement({ value, change, list, Handeluniselect, clear }) {
     const [showbutton, Setshowbutton] = useState(false);
     return (
         <div className="WRAP" ref={dropdownRef}>
+            <img src="/university.png" alt="" className="uniicon" />
             <input
                 type="text"
+                className="inputdropinput"
                 value={value}
                 onChange={change}
                 onClick={() => {
@@ -33,11 +35,8 @@ function InputDropdownElement({ value, change, list, Handeluniselect, clear }) {
                 onTouchStart={() => Setshow(true)}
             />
             {showbutton && value != "" && (
-                <button
-                    onClick={clear}
-                    style={{ padding: "0px 5px", marginLeft: "5px" }}
-                >
-                    x
+                <button onClick={clear} className="xbutton">
+                    &times;
                 </button>
             )}
 

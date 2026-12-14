@@ -268,6 +268,13 @@
 }
 
 @media screen and (max-width: 500px) {
+    .Approved,
+    .Pending {
+        font-size: small;
+    }
+    .UploadsCard {
+        font-size: small;
+    }
     .profilesecUp {
         width: 80%;
         justify-content: center;
