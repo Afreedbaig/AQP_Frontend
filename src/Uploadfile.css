@@ -35,6 +35,9 @@
     margin: 20px 0px;
     text-align: center;
 }
+.uploadmainbox > div > label {
+    user-select: none;
+}
 
 .loading-overlay {
     position: fixed;

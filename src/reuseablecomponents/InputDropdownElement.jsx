@@ -13,10 +13,10 @@ function InputDropdownElement({ value, change, list, Handeluniselect, clear }) {
             }
         };
 
-        document.addEventListener("pointerdown", handleClickOutside);
+        document.addEventListener("mousedown", handleClickOutside);
 
         return () => {
-            document.removeEventListener("pointerdown", handleClickOutside);
+            document.removeEventListener("mousedown", handleClickOutside);
         };
     }, []);
     const [showbutton, Setshowbutton] = useState(false);
@@ -59,19 +59,27 @@ function InputDropdownElement({ value, change, list, Handeluniselect, clear }) {
                             );
                         }
                     })}
-                    <p style={{ textAlign: "center" }}>
-                        {" "}
-                        Anything missing?
-                        <span
-                            style={{
-                                color: "blue",
-                                cursor: "pointer",
-                                textDecoration: "underline",
-                            }}
-                        >
-                            Mail us
-                        </span>
-                    </p>
+                    <div
+                        style={{
+                            backgroundColor: "lightblue",
+                            borderBottomRightRadius: "10px",
+                            borderBottomLeftRadius: "10px",
+                        }}
+                    >
+                        <p style={{ textAlign: "center" }}>
+                            {" "}
+                            Anything missing?
+                            <span
+                                style={{
+                                    color: "blue",
+                                    cursor: "pointer",
+                                    textDecoration: "underline",
+                                }}
+                            >
+                                Mail us
+                            </span>
+                        </p>
+                    </div>
                 </div>
             )}
         </div>

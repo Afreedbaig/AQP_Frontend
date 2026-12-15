@@ -4,13 +4,23 @@
     justify-content: space-between;
     background-color: white;
     position: relative;
-    border: 1px solid black;
+    border: 2px solid #e5e5e5;
     /* width: 220px; */
     text-align: center;
     padding: 3px;
     border-radius: 10px;
     cursor: pointer;
     user-select: none;
+}
+.ddwrap,
+.ddwrap * {
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+.ddwrap:focus,
+.ddwrap:focus-visible {
+    outline: none;
 }
 
 .dropdownimgg {

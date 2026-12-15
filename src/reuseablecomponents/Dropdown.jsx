@@ -10,14 +10,18 @@ function Dropdown({ list, Onclick, value, placeholder, color, img }) {
                 dropdownRef.current &&
                 !dropdownRef.current.contains(event.target)
             ) {
+                console.log(
+                    dropdownRef.current,
+                    dropdownRef.current.contains(event.target),
+                );
                 setOpenDrop(false);
             }
         };
 
-        document.addEventListener("pointerdown", handleClickOutside);
+        document.addEventListener("mousedown", handleClickOutside);
 
         return () => {
-            document.removeEventListener("pointerdown", handleClickOutside);
+            document.removeEventListener("mousedown", handleClickOutside);
         };
     }, []);
     // console.log(color);
@@ -65,18 +69,25 @@ function Dropdown({ list, Onclick, value, placeholder, color, img }) {
                         </button>
                     )}
                     {list.length != 0 && (
-                        <p>
-                            Anything missing?
-                            <span
-                                style={{
-                                    color: "blue",
-                                    textDecoration: "underline",
-                                    cursor: "pointer",
-                                }}
-                            >
-                                Mail us
-                            </span>
-                        </p>
+                        <div
+                            style={{
+                                backgroundColor: "lightblue",
+                                padding: "5px",
+                            }}
+                        >
+                            <p>
+                                Anything missing?
+                                <span
+                                    style={{
+                                        color: "blue",
+                                        textDecoration: "underline",
+                                        cursor: "pointer",
+                                    }}
+                                >
+                                    Mail us
+                                </span>
+                            </p>
+                        </div>
                     )}
                 </div>
             )}
