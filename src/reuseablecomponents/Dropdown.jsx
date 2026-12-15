@@ -64,7 +64,13 @@ function Dropdown({ list, Onclick, value, placeholder, color, img }) {
                             </button>
                         ))}
                     {list.length == 0 && (
-                        <button onClick={() => setOpenDrop(false)}>
+                        <button
+                            onClick={() => setOpenDrop(false)}
+                            style={{
+                                borderBottomRightRadius: "15px",
+                                borderBottomLeftRadius: "15px",
+                            }}
+                        >
                             Please select the previous filter first
                         </button>
                     )}

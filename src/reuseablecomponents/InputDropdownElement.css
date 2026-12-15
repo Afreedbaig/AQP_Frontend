@@ -79,4 +79,10 @@
     .WRAP {
         width: 100%;
     }
+    .inputdropinput {
+        height: 30px;
+    }
+    .Drop > button {
+        height: 25px;
+    }
 }
