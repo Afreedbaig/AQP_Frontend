@@ -176,6 +176,13 @@ function Searchsection() {
         setIsLoading(true);
         if (signedurls[id] && signedurls[id].expiresIn > Date.now()) {
             setshowpreview(id);
+            if (width) {
+                window.open(
+                    `${signedurls[id].url}`,
+                    "_blank",
+                    "noopener,noreferrer",
+                );
+            }
         } else if (user && user.username) {
             const prevurl = await helper(`${Baseurl}api/get-pdf-for-preview`, {
                 method: "post",
@@ -186,14 +193,15 @@ function Searchsection() {
             const urlandexpiry = prevurl;
             Setsignedurls((prev) => ({ ...prev, [id]: urlandexpiry }));
             setshowpreview(id);
+            if (width) {
+                window.open(
+                    `${urlandexpiry.url}`,
+                    "_blank",
+                    "noopener,noreferrer",
+                );
+            }
         }
-        if (width) {
-            window.open(
-                `${signedurls[id].url}`,
-                "_blank",
-                "noopener,noreferrer",
-            );
-        }
+
         setIsLoading(false);
     };
     const months = [
@@ -507,7 +515,7 @@ function Searchsection() {
                     {fetchedpapers.map((a) => (
                         <div className="searchrescard" key={a._id}>
                             <div className="searchtop">
-                                <span className="searchname">{a.Name}</span>
+                                <p className="searchname">{a.Name}</p>
                                 <div className="searchcardinnerdiv">
                                     <span
                                         style={{
@@ -532,16 +540,16 @@ function Searchsection() {
                                     </button>
                                 </div>
                             </div>
-                            {showpreview == a._id && (
+                            {showpreview == a._id && !width && (
                                 <div className="searchbottom">
                                     {user && user.username ? (
-                                        width ? null : (
-                                            <iframe
-                                                src={signedurls[a._id].url}
-                                                className="FrameS"
-                                            ></iframe>
-                                        )
+                                        // width ? null : (
+                                        <iframe
+                                            src={signedurls[a._id].url}
+                                            className="FrameS"
+                                        ></iframe>
                                     ) : (
+                                        // )
                                         <span>
                                             you have to login to preview or
                                             download!!!
