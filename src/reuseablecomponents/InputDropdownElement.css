@@ -1,8 +1,8 @@
 .WRAP {
     display: flex;
-    /* width: 220px; */
+    /* width: 0px; */
     position: relative;
-    border: 1px solid black;
+    border: 2px solid #e5e5e5;
     align-items: center;
     border-radius: 10px;
     padding: 3px;
@@ -14,19 +14,29 @@
     box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
 }
 .inputbtn {
-    /* height: 50px; */
-    font-weight: bold;
-    padding: 5px;
+    font-weight: 500;
+    border-radius: 10px;
+    width: 98%;
+    background-color: #eef7ff;
     border: none;
-    border-bottom: 1px solid black;
+    padding: 5px 0;
 }
 
-.inputdropinput {
-    width: 100%;
+.inputdropinputt {
+    /* width: 88%; */
+    flex: 1;
     padding: 3px;
     border: none;
     outline: none;
     border-radius: 10px;
+}
+
+.Mailusbtn {
+    padding: 1px;
+    border-top: 1px solid black;
+    width: 100%;
+    border-radius: 0;
+    background-color: #f7fafd;
 }
 
 .xbutton {
@@ -54,19 +64,21 @@
 .Drop {
     background-color: white;
     overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 5px;
+    gap: 5px;
     position: absolute;
     width: 100%;
     z-index: 10;
     border: 2px solid #e5e5e5;
-    top: 100%;
-    border-bottom-right-radius: 10px;
-    border-bottom-left-radius: 10px;
+    top: 120%;
+    border-radius: 10px;
+    /* padding: 2px; */
     left: 0;
     max-height: 200px;
     cursor: pointer;
-}
-.Drop > button {
-    width: 100%;
 }
 
 .uniicon {
@@ -79,10 +91,7 @@
     .WRAP {
         width: 100%;
     }
-    .inputdropinput {
-        height: 30px;
-    }
-    .Drop > button {
-        height: 25px;
+    .inputdropinputt {
+        width: 80%;
     }
 }

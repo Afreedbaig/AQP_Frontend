@@ -40,6 +40,7 @@ function Editablediv({
                             },
                         }));
                     }}
+                    style={{ marginLeft: "10px" }}
                 >
                     edit
                 </button>

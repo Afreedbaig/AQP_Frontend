@@ -5,6 +5,8 @@ import Editablediv from "../reuseablecomponents/Editablediv";
 import { useAuth } from "../AuthContext";
 import { useNavigate } from "react-router-dom";
 import Baseurl from "../url";
+import Navbar from "./navbar";
+import Footer from "./Footer";
 function Admin() {
     const navigate = useNavigate();
     const { Settoastmessage, user } = useAuth();
@@ -34,24 +36,40 @@ function Admin() {
         }
     };
     const Handelpdfclick = async (clickedPdf) => {
-        if (
-            showframe == clickedPdf._id
-            // pdfLinks[clickedPdf._id] != undefined
-        ) {
+        if (showframe == clickedPdf._id) {
             return Setshowframe("");
         }
-        const url = await fetch(`${Baseurl}api/get-pdf-for-preview`, {
-            method: "POST",
-            credentials: "include",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                Filekey: clickedPdf.Filekey,
-            }),
-        });
-        const Url = await url.json();
+        if (
+            pdfLinks[clickedPdf._id] &&
+            pdfLinks[clickedPdf._id].expiresIn > Date.now()
+        ) {
+            Setshowframe(clickedPdf._id);
+            return;
+        }
+        const help = await helper(
+            `${Baseurl}api/get-pdf-for-preview`,
+            {
+                method: "POST",
+                credentials: "include",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    Filekey: clickedPdf.Filekey,
+                }),
+            },
+            Settoastmessage,
+        );
+        // const url = await fetch(`${Baseurl}api/get-pdf-for-preview`, {
+        //     method: "POST",
+        //     credentials: "include",
+        //     headers: { "Content-Type": "application/json" },
+        //     body: JSON.stringify({
+        //         Filekey: clickedPdf.Filekey,
+        //     }),
+        // });
+        // const Url = await url.json();
         // console.log(Url);
-        const id = clickedPdf._id;
-        setPdfLinks((prev) => ({ ...prev, [id]: Url.url }));
+
+        setPdfLinks((prev) => ({ ...prev, [clickedPdf._id]: help }));
         Setshowframe(clickedPdf._id);
     };
     useEffect(() => {
@@ -120,11 +138,10 @@ function Admin() {
             });
         }
     };
+    const width = window.matchMedia("(max-width:600px)").matches;
     return (
         <div className="AdminMain">
-            <div className="hihallo">
-                <h1>Hi, Affimon</h1>
-            </div>
+            <Navbar />
             <div className="ApprovalsUsers">
                 <button>Approvals</button>
                 <button>Users</button>
@@ -205,19 +222,37 @@ function Admin() {
                                   </div>
                               ) : null}
 
-                              {showframe == a._id && (
+                              {showframe == a._id && !width && (
                                   <iframe
                                       onLoad={() => SetpdfLoading(false)}
                                       style={{ opacity: pdfLoding ? 0 : 1 }}
-                                      src={pdfLinks[a._id]}
+                                      src={pdfLinks[a._id].url}
                                       title="pdf preview"
                                       className="iiframe"
                                   />
+                              )}
+                              {showframe == a._id && width && (
+                                  <div>
+                                      Mobile?{" "}
+                                      <span
+                                          style={{ color: "blue" }}
+                                          onClick={() => {
+                                              window.open(
+                                                  `${pdfLinks[a._id].url}`,
+                                                  "_blank",
+                                                  "noopener,noreferrer",
+                                              );
+                                          }}
+                                      >
+                                          Click here to see the pdf
+                                      </span>{" "}
+                                  </div>
                               )}
                           </div>
                       ))
                     : null}
             </div>
+            <Footer />
         </div>
     );
 }

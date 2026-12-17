@@ -10,9 +10,10 @@ function Footer() {
                     <p className="textcon">
                         QuestionEra is one my first big projects whose objective
                         is to provide students a platform to share their
-                        question papers with other.I have been through this
-                        issue of not being able to get previous year question
-                        papers to study for upcomming semester papers
+                        question papers with others.I have been through this
+                        difficulty of not being able to get previous year
+                        question papers to study for upcomming semester papers,
+                        so I made this!!!
                     </p>
                 </div>
                 <div className="Footerright">

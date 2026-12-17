@@ -5,7 +5,6 @@
     background-color: white;
     position: relative;
     border: 2px solid #e5e5e5;
-    /* width: 220px; */
     text-align: center;
     padding: 3px;
     border-radius: 10px;
@@ -45,9 +44,9 @@
 
 .ddwrap:hover,
 .ddwrap:active {
-    border-color: var(--accent-primary);
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    /* border-color: var(--accent-primary); */
+    /* outline: none;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12); */
 }
 .dropimg {
     width: 15px;
@@ -58,34 +57,40 @@
     transform: rotate(180deg);
 }
 .ddDrop {
-    border-bottom-left-radius: 10px;
-    border-bottom-right-radius: 10px;
+    border: 2px solid #e5e5e5;
+    border-radius: 10px;
+    padding-top: 5px;
+    background-color: white;
     overflow-y: auto;
     position: absolute;
     width: 100%;
     z-index: 10;
-    top: 100%;
+    top: 120%;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    align-items: center;
     left: 0;
     max-height: 200px;
 }
-.ddDrop > button {
-    width: 100%;
-}
+
 .inputbtnn {
-    /* height: 30px; */
     padding: 5px;
     border: none;
-    border-bottom: 1px solid black;
+    border-radius: 10px;
+    width: 96%;
+    background-color: #eef7ff;
+}
+.Anymissing {
+    border-radius: 0;
+    border-top: 2px solid #e5e5e5;
+    width: 100%;
 }
 @media (width<600px) {
     .ddwrap {
         min-width: none;
         max-width: none;
-        /* width: fit-content; */
         width: 100%;
         height: 40px;
-    }
-    .ddDrop > button {
-        height: 30px;
     }
 }

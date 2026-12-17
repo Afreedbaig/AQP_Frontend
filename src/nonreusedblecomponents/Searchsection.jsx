@@ -24,20 +24,18 @@ function Searchsection() {
         }
     }
     useEffect(() => {
-        fetchuninames();
-    }, []);
-    useEffect(() => {
-        setIsLoading(true);
         const University = Searchparam.get("University");
-        if (University == null || dbUniname.includes(University) != true) {
+        if (University == null || dbUniname.includes(University) == false) {
             setInputOptions({
                 Universityinput: "",
             });
             setfetchedpapers([]);
             setmobileclose(false);
             setIsLoading(false);
+
             return;
         }
+        setIsLoading(true);
         const Program = Searchparam.get("Program");
         const Branch = Searchparam.get("Branch");
         const Year = Searchparam.get("Year");
@@ -60,7 +58,6 @@ function Searchsection() {
         const Endobj = Object.fromEntries(
             Object.entries(endobj).filter(([_, value]) => value != null),
         );
-        // console.log(Endobj);
         const searchdata = new URLSearchParams();
         Object.keys(Endobj).map((a) => {
             searchdata.set(a, Endobj[a]);
@@ -86,7 +83,6 @@ function Searchsection() {
                 }
                 settotalqps(databack.total);
                 setfetchedpapers(databack.arr);
-                // console.log(databack.arr);
                 Object.keys(Endobj).map((a) => {
                     setInputOptions((prev) => ({
                         ...prev,
@@ -109,15 +105,17 @@ function Searchsection() {
             }
         };
         sendSearchreq();
+        console.log(Isloading);
         setIsLoading(false);
     }, [Searchparam.toString(), dbUniname]);
-
+    useEffect(() => {
+        fetchuninames();
+    }, []);
     const { Settoastmessage, user } = useAuth();
     const width = window.matchMedia("(max-width:600px)").matches;
     const [inputOptions, setInputOptions] = useState({
         Universityinput: "",
     });
-
     const [singleUniversityDetails, setSingleUniversityDetails] = useState({});
     async function getSingleUniversityDetails(name) {
         const singleUniversity = await fetch(`${Baseurl}api/getoneuniinfo`, {
@@ -165,24 +163,20 @@ function Searchsection() {
             if (a != "Universityinput") searchparams.set(a, inputOptions[a]);
         });
         searchparams.set("page", pagenumber);
-        setSearchparams(searchparams);
         setIsLoading(false);
+        setSearchparams(searchparams);
     };
     const [showpreview, setshowpreview] = useState("");
     const [signedurls, Setsignedurls] = useState({});
     const handelPreviewclick = async (id, filekey) => {
-        console.log("hi", signedurls[id]);
-        if (signedurls[id] && signedurls[id].expiresIn > Date.now()) {
-            if (width && user && user.username) {
-                window.open(
-                    `${signedurls[id].url}`,
-                    "_blank",
-                    "noopener,noreferrer",
-                );
-            }
+        if (showpreview == id) {
+            setshowpreview("");
             return;
         }
-        if (user && user.username) {
+        setIsLoading(true);
+        if (signedurls[id] && signedurls[id].expiresIn > Date.now()) {
+            setshowpreview(id);
+        } else if (user && user.username) {
             const prevurl = await helper(`${Baseurl}api/get-pdf-for-preview`, {
                 method: "post",
                 headers: { "Content-Type": "application/json" },
@@ -192,7 +186,15 @@ function Searchsection() {
             const urlandexpiry = prevurl;
             Setsignedurls((prev) => ({ ...prev, [id]: urlandexpiry }));
         }
-        setshowpreview((prev) => (prev == id ? "" : id));
+        setshowpreview(id);
+        if (width) {
+            window.open(
+                `${signedurls[id].url}`,
+                "_blank",
+                "noopener,noreferrer",
+            );
+        }
+        setIsLoading(false);
     };
     const months = [
         "January",
@@ -258,7 +260,7 @@ function Searchsection() {
         }
     };
     const [Isloading, setIsLoading] = useState(true);
-    console.log(Isloading);
+
     return (
         <div>
             <div
@@ -498,7 +500,10 @@ function Searchsection() {
                 </div>
             )}
             {fetchedpapers.length > 0 && (
-                <div className="Searchres">
+                <div
+                    className="Searchres"
+                    style={{ backgroundColor: "transparent" }}
+                >
                     {fetchedpapers.map((a) => (
                         <div className="searchrescard" key={a._id}>
                             <div className="searchtop">
@@ -510,14 +515,10 @@ function Searchsection() {
                                             userSelect: "none",
                                         }}
                                         onClick={() => {
-                                            if (showpreview != a._id) {
-                                                handelPreviewclick(
-                                                    a._id,
-                                                    a.Filekey,
-                                                );
-                                            } else {
-                                                setshowpreview("");
-                                            }
+                                            handelPreviewclick(
+                                                a._id,
+                                                a.Filekey,
+                                            );
                                         }}
                                     >
                                         preview
@@ -536,7 +537,7 @@ function Searchsection() {
                                     {user && user.username ? (
                                         width ? null : (
                                             <iframe
-                                                src={signedurls[a._id]?.url}
+                                                src={signedurls[a._id].url}
                                                 className="FrameS"
                                             ></iframe>
                                         )
@@ -575,7 +576,6 @@ function Searchsection() {
                                         : "inline",
                             }}
                             onClick={() => {
-                                // setpagenumber(pagenumber + 1);
                                 setSearchparams((prev) => {
                                     const next = new URLSearchParams(prev);
                                     next.set("Page", String(pagenumber + 1));

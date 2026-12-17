@@ -10,10 +10,6 @@ function Dropdown({ list, Onclick, value, placeholder, color, img }) {
                 dropdownRef.current &&
                 !dropdownRef.current.contains(event.target)
             ) {
-                console.log(
-                    dropdownRef.current,
-                    dropdownRef.current.contains(event.target),
-                );
                 setOpenDrop(false);
             }
         };
@@ -67,33 +63,27 @@ function Dropdown({ list, Onclick, value, placeholder, color, img }) {
                         <button
                             onClick={() => setOpenDrop(false)}
                             style={{
-                                borderBottomRightRadius: "15px",
-                                borderBottomLeftRadius: "15px",
+                                width: "100%",
+                                borderRadius: "10px",
                             }}
                         >
                             Please select the previous filter first
                         </button>
                     )}
                     {list.length != 0 && (
-                        <div
-                            style={{
-                                backgroundColor: "lightblue",
-                                padding: "5px",
-                            }}
-                        >
+                        <button className="inputbtnn Anymissing">
                             <p>
                                 Anything missing?
                                 <span
                                     style={{
                                         color: "blue",
-                                        textDecoration: "underline",
                                         cursor: "pointer",
                                     }}
                                 >
                                     Mail us
                                 </span>
                             </p>
-                        </div>
+                        </button>
                     )}
                 </div>
             )}

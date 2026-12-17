@@ -6,6 +6,7 @@ function LatestQps({ show }) {
     const [latestP, setLatestP] = useState([]);
     useEffect(() => {
         let active = true;
+        SetIsLoading(true);
         async function fetchdbdata() {
             const db = await fetch(`${Baseurl}api/latestpapers`, {
                 method: "GET",
@@ -16,6 +17,7 @@ function LatestQps({ show }) {
                 console.log(jsondb);
                 setLatestP([...jsondb]);
             }
+            SetIsLoading(false);
         }
 
         fetchdbdata();
@@ -26,6 +28,7 @@ function LatestQps({ show }) {
     if (show > 0) {
         return null;
     }
+    const [Isloading, SetIsLoading] = useState(false);
     return (
         <>
             <div className="mar">
@@ -33,20 +36,25 @@ function LatestQps({ show }) {
                 <div className="Latestqpgroupsholder">
                     <div className="group">
                         {latestP.map((a, idx) => (
-                            <p className="card" key={idx}>
+                            <p className="card" key={`${idx}`}>
                                 {a}
                             </p>
                         ))}
                     </div>
                     <div className="group">
                         {latestP.map((a, idx) => (
-                            <p className="card" key={idx + latestP.length}>
+                            <p className="card" key={`${idx + 45}`}>
                                 {a}
                             </p>
                         ))}
                     </div>
                 </div>
             </div>
+            {Isloading && (
+                <div className="Loadingele">
+                    <img src="/Lemme Think GIF.gif" alt="" />
+                </div>
+            )}
         </>
     );
 }

@@ -25,7 +25,7 @@ function InputDropdownElement({ value, change, list, Handeluniselect, clear }) {
             <img src="/university.png" alt="" className="uniicon" />
             <input
                 type="text"
-                className="inputdropinput"
+                className="inputdropinputt"
                 value={value}
                 onChange={change}
                 onClick={() => {
@@ -39,7 +39,6 @@ function InputDropdownElement({ value, change, list, Handeluniselect, clear }) {
                     &times;
                 </button>
             )}
-
             {list.length != 0 && show == true && (
                 <div className="Drop">
                     {list.map((a) => {
@@ -59,27 +58,10 @@ function InputDropdownElement({ value, change, list, Handeluniselect, clear }) {
                             );
                         }
                     })}
-                    <div
-                        style={{
-                            backgroundColor: "lightblue",
-                            borderBottomRightRadius: "10px",
-                            borderBottomLeftRadius: "10px",
-                        }}
-                    >
-                        <p style={{ textAlign: "center" }}>
-                            {" "}
-                            Anything missing?
-                            <span
-                                style={{
-                                    color: "blue",
-                                    cursor: "pointer",
-                                    textDecoration: "underline",
-                                }}
-                            >
-                                Mail us
-                            </span>
-                        </p>
-                    </div>
+                    <button className="inputbtn Mailusbtn">
+                        Don't see your University?{" "}
+                        <span style={{ color: "blue" }}>Mail us </span>{" "}
+                    </button>
                 </div>
             )}
         </div>
