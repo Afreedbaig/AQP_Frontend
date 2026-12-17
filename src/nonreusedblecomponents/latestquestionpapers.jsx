@@ -4,8 +4,9 @@ import Baseurl from "../url";
 
 function LatestQps({ show }) {
     const [latestP, setLatestP] = useState([]);
+    const [Isloading, SetIsLoading] = useState(false);
+
     useEffect(() => {
-        let active = true;
         SetIsLoading(true);
         async function fetchdbdata() {
             const db = await fetch(`${Baseurl}api/latestpapers`, {
@@ -13,22 +14,17 @@ function LatestQps({ show }) {
                 headers: { "Content-Type": "application/json" },
             });
             const jsondb = await db.json();
-            if (db.ok && active) {
+            if (db.ok) {
                 console.log(jsondb);
                 setLatestP([...jsondb]);
             }
             SetIsLoading(false);
         }
-
         fetchdbdata();
-        return () => {
-            active = false;
-        };
     }, []);
     if (show > 0) {
-        return null;
+        return <></>;
     }
-    const [Isloading, SetIsLoading] = useState(false);
     return (
         <>
             <div className="mar">

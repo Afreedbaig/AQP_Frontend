@@ -12,17 +12,9 @@ function Searchsection() {
     const [Searchparam, setSearchparams] = useSearchParams();
     const [dbUniname, Setdbuniname] = useState([]);
     const [fetchedpapers, setfetchedpapers] = useState([]);
-    async function fetchuninames() {
-        const getallunis = await fetch(`${Baseurl}api/home`, {
-            method: "GET",
-        });
-        if (getallunis.ok) {
-            const res = await getallunis.json();
-            Setdbuniname(res);
-        } else {
-            Setdbuniname([]);
-        }
-    }
+    useEffect(() => {
+        fetchuninames();
+    }, []);
     useEffect(() => {
         const University = Searchparam.get("University");
         if (University == null || dbUniname.includes(University) == false) {
@@ -32,7 +24,6 @@ function Searchsection() {
             setfetchedpapers([]);
             setmobileclose(false);
             setIsLoading(false);
-
             return;
         }
         setIsLoading(true);
@@ -54,7 +45,6 @@ function Searchsection() {
             Examtype,
             Semtype,
         };
-
         const Endobj = Object.fromEntries(
             Object.entries(endobj).filter(([_, value]) => value != null),
         );
@@ -105,12 +95,22 @@ function Searchsection() {
             }
         };
         sendSearchreq();
-        console.log(Isloading);
+        // console.log(databack);
         setIsLoading(false);
     }, [Searchparam.toString(), dbUniname]);
-    useEffect(() => {
-        fetchuninames();
-    }, []);
+
+    async function fetchuninames() {
+        const getallunis = await fetch(`${Baseurl}api/home`, {
+            method: "GET",
+        });
+        if (getallunis.ok) {
+            const res = await getallunis.json();
+            Setdbuniname(res);
+        } else {
+            Setdbuniname([]);
+        }
+    }
+
     const { Settoastmessage, user } = useAuth();
     const width = window.matchMedia("(max-width:600px)").matches;
     const [inputOptions, setInputOptions] = useState({
@@ -185,8 +185,8 @@ function Searchsection() {
             });
             const urlandexpiry = prevurl;
             Setsignedurls((prev) => ({ ...prev, [id]: urlandexpiry }));
+            setshowpreview(id);
         }
-        setshowpreview(id);
         if (width) {
             window.open(
                 `${signedurls[id].url}`,
