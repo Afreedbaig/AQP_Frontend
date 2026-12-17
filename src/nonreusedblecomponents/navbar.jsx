@@ -29,6 +29,16 @@ function Navbar() {
                     <span className="Title">QuestionEra</span>
                 </div>
                 <div className="rightnav">
+                    {user.role == "Admin" && (
+                        <span
+                            onClick={() => {
+                                navigate("/admin");
+                                // Settoastmessage("Under construction...");
+                            }}
+                        >
+                            Admin
+                        </span>
+                    )}
                     <span
                         onClick={() => {
                             // navigate("/leaderboard");
@@ -64,7 +74,6 @@ function Navbar() {
                             Login
                         </button>
                     )}
-
                     {Showdrop && (
                         <div className="abss">
                             {" "}
@@ -75,6 +84,16 @@ function Navbar() {
                             >
                                 dashboard
                             </span>
+                            {user.role == "Admin" && (
+                                <span
+                                    onClick={() => {
+                                        navigate("/admin");
+                                        // Settoastmessage("Under construction...");
+                                    }}
+                                >
+                                    Admin
+                                </span>
+                            )}
                             <span
                                 onClick={() => {
                                     navigate("/upload");
