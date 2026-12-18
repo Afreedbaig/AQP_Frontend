@@ -29,7 +29,7 @@ function Navbar() {
                     <span className="Title">QuestionEra</span>
                 </div>
                 <div className="rightnav">
-                    {user.role == "Admin" && (
+                    {user?.role == "Admin" && (
                         <span
                             onClick={() => {
                                 navigate("/admin");
