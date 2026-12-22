@@ -9,9 +9,9 @@
 }
 .WRAP:active,
 .WRAP:hover {
-    border-color: var(--accent-primary);
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    border-color: black;
+    /* outline: none;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12); */
 }
 .inputbtn {
     font-weight: 500;
@@ -62,7 +62,7 @@
     outline: none;
 }
 .Drop {
-    background-color: white;
+    background-color: #f8eef2;
     overflow-y: auto;
     display: flex;
     flex-direction: column;

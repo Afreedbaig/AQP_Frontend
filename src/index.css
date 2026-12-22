@@ -1,14 +1,14 @@
 @import url(https://fonts.googleapis.com/css?family=Poppins:100,100italic,200,200italic,300,300italic,regular,italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic);
 
 body {
-    background-color: #f4f8fc;
+    background-color: #fdf8fa;
 }
 span {
     -webkit-tap-highlight-color: transparent;
 }
 * {
     margin: 0;
-    color: #18181b;
+    color: #23191d;
     padding: 0;
     box-sizing: border-box;
     font-family: poppins;

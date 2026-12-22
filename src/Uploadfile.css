@@ -2,7 +2,7 @@
     margin-top: 20px;
     width: 80%;
     border-radius: 10px;
-    border: 2px solid black;
+    border: 2px solid #eedde4;
     padding: 10px;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -21,12 +21,77 @@
     border: 2px solid #e5e5e5;
     border-radius: 10px;
 }
+.subb > input:hover {
+    border-color: black;
+}
 
 .r4 {
     display: flex;
     justify-content: center;
+    align-items: center;
     padding-top: 10px;
+    margin: 10px 0;
+    gap: 10px;
+}
+
+.SelectImagesbtn {
+    padding: 5px;
+    position: relative;
+    border-radius: 10px;
+    border: 2px solid gray;
+}
+/* .SelectImagesbtn::before {
+    position: absolute;
+    content: "";
+    width: 100%;
+    height: 100%;
+    top: 5px;
+    border-radius: 10px;
+    z-index: -1;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #f9c4d2;
+} */
+.Imgwrapperimp {
+    position: relative;
+}
+.Deleteimgbutton {
+    position: absolute;
+    right: 5px;
+    top: 10px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+    background-color: white;
+    /* padding: 5px; */
+    height: 25px;
+    width: 25px;
     text-align: center;
+    border-radius: 100%;
+}
+
+.imgholder {
+    width: 95%;
+    margin: 10px;
+    /* margin-top: 10px; */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    height: 0px;
+    overflow: scroll;
+}
+.imgholder > div {
+    max-width: 100%;
+    max-height: 1000px;
+}
+.widthanimation {
+    transition: height 0.6s ease-out;
+}
+.towidth {
+    height: 600px;
 }
 
 .Iframe {
@@ -63,7 +128,16 @@
     padding: 5px;
     border-radius: 10px;
 }
-
+.mobileFramediv {
+    width: 80%;
+    margin: 10px auto 0;
+    max-height: 500px;
+    overflow: scroll;
+}
+.mobIframe {
+    margin: auto;
+    width: fit-content;
+}
 @media (width<600px) {
     .uploadmainbox {
         font-size: small;

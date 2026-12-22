@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import imagesToCappedPdf from "./Uploadimgtopdfhelper.js";
 import Baseurl from "./url.js";
 import "./Uploadfile.css";
 import Navbar from "./nonreusedblecomponents/navbar";
@@ -10,28 +11,28 @@ import Dropdown from "./reuseablecomponents/Dropdown.jsx";
 import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/Page/TextLayer.css";
 import "react-pdf/dist/Page/AnnotationLayer.css";
-import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
+import workerUrl from "pdfjs-dist/build/pdf.worker.mjs?url";
 pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
 function Uploadfile({ refreshPage }) {
     const [mobwidth, setmobwidth] = useState(
         window.matchMedia("(max-width:600px)").matches,
     );
     const { user, Settoastmessage } = useAuth();
+    const pdfinputref = useRef(null);
+    const imgtopdfref = useRef(null);
     const navigate = useNavigate();
     const [dbdata, setdbdata] = useState([]);
     const [listofunis, Setlistofunis] = useState([]);
-    const [file, setfile] = useState();
-    const [previewurl, setpreviewurl] = useState();
-    const pdfinputref = useRef(null);
+    const [pdfpreviewurl, setpdfpreviewurl] = useState("");
+    const [imgprevurls, setimgprevurls] = useState([]);
     const [formdeatils, setformdetails] = useState({
         UniversityInput: "",
     });
     const [uploading, setUploading] = useState(false);
-    // console.log(dbdata);
     const unilistcollector = async () => {
-        setmobwidth(window.matchMedia("(max-width:600px)").matches);
         if (user == null || user.username == undefined) {
-            navigate("/");
+            navigate("/login");
+            Settoastmessage("Please Login to upload");
         }
         const Unii = await helper(
             `${Baseurl}api/upload-filter-options`,
@@ -53,6 +54,7 @@ function Uploadfile({ refreshPage }) {
     };
     useEffect(() => {
         unilistcollector();
+        setmobwidth(window.matchMedia("(max-width:600px)").matches);
     }, []);
 
     async function Handeluniselect(e) {
@@ -90,18 +92,24 @@ function Uploadfile({ refreshPage }) {
             Settoastmessage("Error while fetching University details.");
         }
     }
-    useEffect(() => {
-        if (!file) {
-            setpreviewurl(null);
-            return;
-        }
-        const objurl = URL.createObjectURL(file);
-        setpreviewurl(objurl);
-        return () => URL.revokeObjectURL(objurl);
-    }, [file]);
 
     const HandelSubmit = async () => {
-        if (!file) return Settoastmessage("Please select a PDF first!");
+        if (
+            (imgprevurls.length == 0 && pdfpreviewurl.length == 0) ||
+            (imgprevurls.length != 0 && pdfpreviewurl.length != 0)
+        )
+            return Settoastmessage(
+                "Selection Error please try selecting again!!!",
+            );
+        let file;
+        if (imgprevurls.length != 0) {
+            const urls = imgprevurls.map((a) => a.url);
+            file = await imagesToCappedPdf(urls);
+        } else {
+            file = pdfpreviewurl;
+            // console.log(pdfpreviewurl);
+        }
+
         const arr = Object.keys(formdeatils);
         setUploading(true);
         const reqqq = [
@@ -197,6 +205,54 @@ function Uploadfile({ refreshPage }) {
     const onDocumentLoadSuccess = ({ numPages: total }) => {
         Setpdfpagenumber(total);
     };
+    const pdfinputhandeler = (e) => {
+        const file = e.target.files;
+        const f = e.target.files?.[0];
+        if (f) {
+            if (f.size > 5 * 1024 * 1024) {
+                Settoastmessage("The file size should be less than 5 MB");
+                return;
+            }
+            if (!file) {
+                setpdfpreviewurl(null);
+                return;
+            }
+            console.log("hi");
+            const hehe = URL.createObjectURL(e.target.files[0]);
+            console.log(hehe);
+            setpdfpreviewurl(hehe);
+        } else {
+            Settoastmessage("Please Select a PDF file.");
+        }
+    };
+    const imagesinputhandeler = (e) => {
+        const file = e.target.files;
+        const f = e.target.files?.[0];
+        if (!f) return;
+        let urlarray = [];
+        for (let i = 0; i < file.length; i++) {
+            urlarray.push({
+                url: URL.createObjectURL(file[i]),
+                id: crypto.randomUUID(),
+            });
+        }
+        // console.log([urlarray[0].url]);
+        setimgprevurls((prev) => {
+            if (prev.length > 0) return [...prev, ...urlarray];
+            else {
+                return urlarray;
+            }
+        });
+        console.log(imgprevurls.length);
+        if (imgprevurls.length == 0)
+            setTimeout(() => {
+                setmakeitappear("towidth");
+            }, 200);
+
+        imgtopdfref.current.value = "";
+    };
+    const [makeitappear, setmakeitappear] = useState("");
+
     return (
         <>
             <Navbar />
@@ -476,59 +532,111 @@ function Uploadfile({ refreshPage }) {
                     style={{ display: "none" }}
                     accept="application/pdf"
                     ref={pdfinputref}
-                    onChange={(e) => {
-                        const f = e.target.files?.[0];
-                        if (f && f.type === "application/pdf") {
-                            setfile(f);
-                            if (f.size > 5 * 1024 * 1024) {
-                                Settoastmessage(
-                                    "The file size should be less than 5 MB",
-                                );
-                            }
-                        } else {
-                            Settoastmessage("Please Select a PDF file.");
-                        }
-                    }}
+                    multiple
+                    onChange={pdfinputhandeler}
                 />
-                <button
-                    onClick={() => {
-                        pdfinputref.current?.click();
-                    }}
-                    className="Selectpdfbtn"
-                >
-                    Select Pdf
-                </button>
-                <button
-                    className="Selectpdfbtn"
-                    style={{
-                        marginLeft: "10px",
-                        width: "30px",
-                        padding: "1px",
-                        fontWeight: "bold",
-                        textAlign: "center",
-                        display: previewurl ? "inline" : "none",
-                    }}
-                    onClick={() => {
-                        setfile();
-                        pdfinputref.current.value = "";
-                    }}
-                >
-                    x
-                </button>
+                <input
+                    type="file"
+                    style={{ display: "none" }}
+                    accept="image/*"
+                    ref={imgtopdfref}
+                    multiple
+                    onChange={imagesinputhandeler}
+                />
+                {pdfpreviewurl.length == 0 && imgprevurls.length == 0 && (
+                    <>
+                        <button
+                            onClick={() => {
+                                imgtopdfref.current?.click();
+                            }}
+                            className="SelectImagesbtn"
+                        >
+                            Select Images
+                        </button>
+                        <span>or</span>
+                        <button
+                            onClick={() => {
+                                pdfinputref.current?.click();
+                            }}
+                            className="Selectpdfbtn"
+                        >
+                            Select Pdf
+                        </button>
+                    </>
+                )}
+                {imgprevurls.length != 0 && (
+                    <button
+                        onClick={() => {
+                            imgtopdfref.current.click();
+                        }}
+                    >
+                        Add more
+                    </button>
+                )}
+
+                {(imgprevurls.length != 0 || pdfpreviewurl.length != 0) && (
+                    <button
+                        className="Selectpdfbtn"
+                        style={{
+                            marginLeft: "10px",
+                            width: "30px",
+                            padding: "1px",
+                            fontWeight: "bold",
+                            textAlign: "center",
+                            display:
+                                imgprevurls.length != 0 ||
+                                pdfpreviewurl.length != 0
+                                    ? "inline"
+                                    : "none",
+                        }}
+                        onClick={() => {
+                            pdfinputref.current.value = "";
+                            setimgprevurls([]);
+                            setpdfpreviewurl([]);
+                            setmakeitappear("");
+                        }}
+                    >
+                        x
+                    </button>
+                )}
             </div>
 
-            {previewurl && !mobwidth && (
-                <iframe
-                    src={previewurl}
-                    title="pdf preview"
-                    className="Iframe"
-                />
+            {imgprevurls.length != 0 && pdfpreviewurl.length == 0 && (
+                <div className={`imgholder widthanimation ${makeitappear}`}>
+                    {imgprevurls.map((a) => (
+                        <div className="Imgwrapperimp" key={a.id}>
+                            <img
+                                style={{
+                                    maxWidth: "100%",
+                                    maxHeight: "100%",
+                                }}
+                                src={a.url}
+                                alt="wait"
+                            />
+                            <span
+                                className="Deleteimgbutton"
+                                onClick={() => {
+                                    URL.revokeObjectURL(a.url);
+                                    setimgprevurls((prev) => {
+                                        const updatedarr = prev.filter(
+                                            (_) => _.id !== a.id,
+                                        );
+                                        console.log(updatedarr);
+                                        return updatedarr;
+                                    });
+                                }}
+                            >
+                                x
+                            </span>
+                        </div>
+                    ))}
+                </div>
             )}
-            {previewurl && mobwidth && (
+            {pdfpreviewurl.length != 0 && imgprevurls.length == 0 && (
                 <div className="mobileFramediv">
                     <Document
                         className="mobIframe"
-                        file={previewurl}
+                        file={pdfpreviewurl}
                         onLoadSuccess={onDocumentLoadSuccess}
                         loading={<p>Loading PDF...</p>}
                         error={
@@ -552,16 +660,26 @@ function Uploadfile({ refreshPage }) {
                     </Document>
                 </div>
             )}
-
-            <div className="sub">
-                <button
-                    onClick={HandelSubmit}
-                    disabled={uploading}
-                    className="Selectpdfbtn"
-                >
-                    Submit
-                </button>
-            </div>
+            {/* {pdfpreviewurl.length != 0 &&
+                imgprevurls.length == 0 &&
+                !mobwidth && (
+                    <iframe
+                        src={pdfpreviewurl}
+                        title="pdf preview"
+                        className="Iframe"
+                    />
+                )} */}
+            {(pdfpreviewurl.length != 0 || imgprevurls.length != 0) && (
+                <div className="sub">
+                    <button
+                        onClick={HandelSubmit}
+                        disabled={uploading}
+                        className="Selectpdfbtn"
+                    >
+                        Submit
+                    </button>
+                </div>
+            )}
 
             {uploading && (
                 <div className="loading-overlay">
