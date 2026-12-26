@@ -15,7 +15,6 @@ function LatestQps({ show }) {
             });
             const jsondb = await db.json();
             if (db.ok) {
-                console.log(jsondb);
                 setLatestP([...jsondb]);
             }
             SetIsLoading(false);
@@ -32,16 +31,44 @@ function LatestQps({ show }) {
                 <div className="Latestqpgroupsholder">
                     <div className="group">
                         {latestP.map((a, idx) => (
-                            <p className="card" key={`${idx}`}>
-                                {a}
-                            </p>
+                            <div className="card" key={`${idx}`}>
+                                <div className="carddivone">
+                                    <p style={{ fontWeight: "500" }}>
+                                        {" "}
+                                        {a.Subject}
+                                    </p>
+                                    <p style={{ fontSize: "smaller" }}>
+                                        {a.University}-{a.Program}-{a.Branch}-
+                                        Semester {a.Semester}-{a.Year}
+                                    </p>
+                                </div>
+                                <div className="sembox">
+                                    <p>
+                                        Sem {a.Semester} -{a.Year}
+                                    </p>
+                                </div>
+                            </div>
                         ))}
                     </div>
                     <div className="group">
                         {latestP.map((a, idx) => (
-                            <p className="card" key={`${idx + 45}`}>
-                                {a}
-                            </p>
+                            <div className="card" key={`${idx}`}>
+                                <div className="carddivone">
+                                    <p style={{ fontWeight: "500" }}>
+                                        {" "}
+                                        {a.Subject}
+                                    </p>
+                                    <p style={{ fontSize: "smaller" }}>
+                                        {a.University}-{a.Program}-{a.Branch}-
+                                        Semester {a.Semester}-{a.Year}
+                                    </p>
+                                </div>
+                                <div className="sembox">
+                                    <p>
+                                        Sem {a.Semester} -{a.Year}
+                                    </p>
+                                </div>
+                            </div>
                         ))}
                     </div>
                 </div>

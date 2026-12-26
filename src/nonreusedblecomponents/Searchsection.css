@@ -35,11 +35,15 @@
     background-color: blue;
     outline: none;
     border: none;
+    border-bottom: 5px solid black;
     color: white;
+    /* transition: transform ease-in 0.2s; */
+    /* transition: border ease-in 0.2s; */
 }
 .Searchbtn:hover {
     box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
-    transform: translateY(4px);
+    transform: translateY(1px);
+    border: none;
 }
 .Searchres {
     max-width: 1100px;

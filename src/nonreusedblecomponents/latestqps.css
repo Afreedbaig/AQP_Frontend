@@ -22,10 +22,20 @@
 }
 .card {
     padding: 5px;
-    text-align: center;
+    /* text-align: center; */
     border: 1px solid black;
+    align-items: center;
     border-radius: 10px;
     width: 100%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.sembox {
+    padding: 3px;
+    border-radius: 10px;
+    border: 1px solid black;
+    font-size: small;
 }
 
 @keyframes spin {
@@ -41,5 +51,11 @@
     .mar {
         width: 95%;
         font-size: small;
+    }
+    .carddivone {
+        width: 70%;
+    }
+    .sembox {
+        font-size: smaller;
     }
 }
