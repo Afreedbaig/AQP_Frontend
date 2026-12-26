@@ -5,12 +5,16 @@
 }
 .latestp {
     padding-left: 10px;
+    text-align: center;
+    font-weight: 500;
 }
 .Latestqpgroupsholder {
+    margin-top: 20px;
     width: 100%;
-    padding: 10px;
-    height: 250px;
+    padding: 20px;
+    height: 300px;
     overflow: hidden;
+    background-color: white;
 }
 .group {
     display: flex;

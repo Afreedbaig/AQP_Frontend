@@ -3,7 +3,7 @@ import "./Footer.css";
 function Footer() {
     const navigate = useNavigate();
     return (
-        <div>
+        <div style={{ marginTop: "50px" }}>
             <div className="footermain">
                 <div className="Footerleft">
                     <p className="Titlee">What is QuestionEra?</p>

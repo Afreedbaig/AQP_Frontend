@@ -1,15 +1,20 @@
+.NNN {
+    background-color: white;
+    max-width: 1100px;
+    margin: 0 auto;
+    border-radius: 10px;
+    border: 1px solid #dcd7cd;
+    box-shadow: 0 6px 24px rgba(24, 24, 27, 0.05);
+    margin-top: 20px;
+}
+
 .SearchMaindiv {
     padding: 20px 30px;
-    margin-top: 20px;
     display: grid;
     grid-template-columns: repeat(3, auto);
     gap: 20px 10px;
     max-width: 1100px;
     margin-inline: auto;
-    border: 1px solid #dcd7cd;
-    border-radius: 10px;
-    box-shadow: 0 6px 24px rgba(24, 24, 27, 0.05);
-    background-color: var(--bg-surface);
 }
 
 .SearchMaindiv > div > label {
@@ -158,12 +163,14 @@
         background-color: white;
         padding: 5px;
     }
-    .SearchMaindiv {
+    .NNN {
         margin-top: 5px;
         font-size: small;
         margin: 20px auto 5px;
-        grid-template-columns: repeat(1, auto);
         width: 90%;
+    }
+    .SearchMaindiv {
+        grid-template-columns: repeat(1, auto);
     }
     .searchrescard {
         font-size: small;

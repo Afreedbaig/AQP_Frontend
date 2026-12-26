@@ -95,7 +95,6 @@ function Searchsection() {
             }
         };
         sendSearchreq();
-        // console.log(databack);
         setIsLoading(false);
     }, [Searchparam.toString(), dbUniname]);
 
@@ -163,7 +162,6 @@ function Searchsection() {
             if (a != "Universityinput") searchparams.set(a, inputOptions[a]);
         });
         searchparams.set("page", pagenumber);
-        setIsLoading(false);
         setSearchparams(searchparams);
     };
     const [showpreview, setshowpreview] = useState("");
@@ -271,220 +269,246 @@ function Searchsection() {
 
     return (
         <div>
-            <div
-                className={
-                    mobileclose ? "mobileclose SearchMaindiv " : "SearchMaindiv"
-                }
-            >
-                <div>
-                    <label className="lablee" htmlFor="inst">
-                        University :{" "}
-                    </label>
-                    <InputDropdownElement
-                        clear={() => {
-                            setInputOptions((prev) => ({
-                                Universityinput: "",
-                                University: "",
-                            }));
-                        }}
-                        value={inputOptions.Universityinput}
-                        Handeluniselect={HandelUniclick}
-                        list={dbUniname}
-                        change={handelUniChange}
-                    />
+            {!mobileclose && (
+                <div className="NNN">
+                    <div className="SearchMaindiv">
+                        <div>
+                            <label className="lablee" htmlFor="inst">
+                                University :{" "}
+                            </label>
+                            <InputDropdownElement
+                                clear={() => {
+                                    setInputOptions((prev) => ({
+                                        Universityinput: "",
+                                        University: "",
+                                    }));
+                                }}
+                                value={inputOptions.Universityinput}
+                                Handeluniselect={HandelUniclick}
+                                list={dbUniname}
+                                change={handelUniChange}
+                            />
+                        </div>
+                        <div>
+                            <label className="lablee" htmlFor="prog">
+                                program :{" "}
+                            </label>
+                            <Dropdown
+                                img={"/graduation-cap.png"}
+                                list={
+                                    Object.keys(singleUniversityDetails)
+                                        .length != 0 && inputOptions.University
+                                        ? Object.keys(singleUniversityDetails)
+                                        : []
+                                }
+                                value={
+                                    inputOptions.Program
+                                        ? inputOptions.Program
+                                        : ""
+                                }
+                                Onclick={(e) =>
+                                    setInputOptions((prev) => ({
+                                        ...prev,
+                                        Program: e.target.innerText,
+                                    }))
+                                }
+                                color="purple"
+                            />
+                        </div>
+                        <div>
+                            <label className="lablee" htmlFor="bran">
+                                branch :{" "}
+                            </label>
+                            <Dropdown
+                                img={"/academic-research.png"}
+                                list={
+                                    inputOptions.Program &&
+                                    inputOptions.Program != "" &&
+                                    Object.keys(singleUniversityDetails)
+                                        .length != 0
+                                        ? Object.keys(
+                                              singleUniversityDetails[
+                                                  inputOptions.Program
+                                              ],
+                                          )
+                                        : []
+                                }
+                                value={
+                                    inputOptions.Branch
+                                        ? inputOptions.Branch
+                                        : ""
+                                }
+                                Onclick={(e) => {
+                                    setInputOptions((prev) => ({
+                                        ...prev,
+                                        Branch: e.target.innerText,
+                                    }));
+                                }}
+                            />
+                        </div>
+                        <div>
+                            <label className="lablee" htmlFor="y">
+                                year:{" "}
+                            </label>
+                            <Dropdown
+                                img={"/years.png"}
+                                list={
+                                    inputOptions.Branch &&
+                                    inputOptions.Branch != "" &&
+                                    Object.keys(singleUniversityDetails)
+                                        .length != 0
+                                        ? Array.from(
+                                              {
+                                                  length:
+                                                      new Date().getFullYear() -
+                                                      1999,
+                                              },
+                                              (_, i) => i + 2000,
+                                          )
+                                        : []
+                                }
+                                value={
+                                    inputOptions.Year ? inputOptions.Year : ""
+                                }
+                                Onclick={(e) =>
+                                    setInputOptions((prev) => ({
+                                        ...prev,
+                                        Year: e.target.innerText,
+                                    }))
+                                }
+                            />
+                        </div>
+                        <div>
+                            <label className="lablee" htmlFor="Sem">
+                                semester :
+                            </label>
+                            <Dropdown
+                                img={"/program.png"}
+                                list={
+                                    inputOptions.Branch &&
+                                    inputOptions.Branch != "" &&
+                                    Object.keys(singleUniversityDetails)
+                                        .length != 0
+                                        ? Array.from(
+                                              {
+                                                  length: singleUniversityDetails[
+                                                      inputOptions.Program
+                                                  ][inputOptions.Branch],
+                                              },
+                                              (_, i) => i + 1,
+                                          )
+                                        : []
+                                }
+                                value={
+                                    inputOptions.Semester
+                                        ? inputOptions.Semester
+                                        : ""
+                                }
+                                Onclick={(e) =>
+                                    setInputOptions((prev) => ({
+                                        ...prev,
+                                        Semester: e.target.innerText,
+                                    }))
+                                }
+                            />
+                        </div>
+                        <div>
+                            <label className="lablee" htmlFor="MY">
+                                Month :{" "}
+                            </label>
+                            <Dropdown
+                                img={"/month.png"}
+                                list={
+                                    inputOptions.Semester &&
+                                    inputOptions.Semester != "" &&
+                                    Object.keys(singleUniversityDetails)
+                                        .length != 0
+                                        ? months
+                                        : []
+                                }
+                                value={
+                                    inputOptions.Month
+                                        ? months.indexOf(inputOptions.Month) + 1
+                                        : ""
+                                }
+                                Onclick={(e) =>
+                                    setInputOptions((prev) => ({
+                                        ...prev,
+                                        Month:
+                                            months.indexOf(e.target.innerText) +
+                                            1,
+                                    }))
+                                }
+                            />
+                        </div>
+                        <div>
+                            <label className="lablee" htmlFor="MY">
+                                Exam Type :
+                            </label>
+                            <Dropdown
+                                img={"/education.png"}
+                                list={
+                                    inputOptions.Semester &&
+                                    inputOptions.Semester != "" &&
+                                    Object.keys(singleUniversityDetails)
+                                        .length != 0
+                                        ? ["Regular", "Supplementary", "Both"]
+                                        : []
+                                }
+                                value={
+                                    inputOptions.Examtype
+                                        ? inputOptions.Examtype
+                                        : ""
+                                }
+                                Onclick={(e) =>
+                                    setInputOptions((prev) => ({
+                                        ...prev,
+                                        Examtype: e.target.innerText,
+                                    }))
+                                }
+                            />
+                        </div>
+                        <div>
+                            <label className="lablee" htmlFor="MY">
+                                Sem Type :
+                            </label>
+                            <Dropdown
+                                img={"/programs.png"}
+                                placeholder={"Not Specified"}
+                                list={
+                                    inputOptions.Semester &&
+                                    inputOptions.Semester != "" &&
+                                    Object.keys(singleUniversityDetails)
+                                        .length != 0
+                                        ? [
+                                              "Not Specified",
+                                              "Mid-Sem",
+                                              "End-Sem",
+                                          ]
+                                        : []
+                                }
+                                value={
+                                    inputOptions.Semtype
+                                        ? inputOptions.Semtype
+                                        : ""
+                                }
+                                Onclick={(e) =>
+                                    setInputOptions((prev) => ({
+                                        ...prev,
+                                        Semtype: e.target.innerText,
+                                    }))
+                                }
+                            />
+                        </div>
+                    </div>
+                    <div className="searchbtnholder ">
+                        <button className="Searchbtn" onClick={handelSearch}>
+                            search
+                        </button>
+                    </div>
                 </div>
-                <div>
-                    <label className="lablee" htmlFor="prog">
-                        program :{" "}
-                    </label>
-                    <Dropdown
-                        img={"/graduation-cap.png"}
-                        list={
-                            Object.keys(singleUniversityDetails).length != 0 &&
-                            inputOptions.University
-                                ? Object.keys(singleUniversityDetails)
-                                : []
-                        }
-                        value={inputOptions.Program ? inputOptions.Program : ""}
-                        Onclick={(e) =>
-                            setInputOptions((prev) => ({
-                                ...prev,
-                                Program: e.target.innerText,
-                            }))
-                        }
-                        color="purple"
-                    />
-                </div>
-                <div>
-                    <label className="lablee" htmlFor="bran">
-                        branch :{" "}
-                    </label>
-                    <Dropdown
-                        img={"/academic-research.png"}
-                        list={
-                            inputOptions.Program &&
-                            inputOptions.Program != "" &&
-                            Object.keys(singleUniversityDetails).length != 0
-                                ? Object.keys(
-                                      singleUniversityDetails[
-                                          inputOptions.Program
-                                      ],
-                                  )
-                                : []
-                        }
-                        value={inputOptions.Branch ? inputOptions.Branch : ""}
-                        Onclick={(e) => {
-                            setInputOptions((prev) => ({
-                                ...prev,
-                                Branch: e.target.innerText,
-                            }));
-                        }}
-                    />
-                </div>
-                <div>
-                    <label className="lablee" htmlFor="y">
-                        year:{" "}
-                    </label>
-                    <Dropdown
-                        img={"/years.png"}
-                        list={
-                            inputOptions.Branch &&
-                            inputOptions.Branch != "" &&
-                            Object.keys(singleUniversityDetails).length != 0
-                                ? Array.from(
-                                      {
-                                          length:
-                                              new Date().getFullYear() - 1999,
-                                      },
-                                      (_, i) => i + 2000,
-                                  )
-                                : []
-                        }
-                        value={inputOptions.Year ? inputOptions.Year : ""}
-                        Onclick={(e) =>
-                            setInputOptions((prev) => ({
-                                ...prev,
-                                Year: e.target.innerText,
-                            }))
-                        }
-                    />
-                </div>
-                <div>
-                    <label className="lablee" htmlFor="Sem">
-                        semester :
-                    </label>
-                    <Dropdown
-                        img={"/program.png"}
-                        list={
-                            inputOptions.Branch &&
-                            inputOptions.Branch != "" &&
-                            Object.keys(singleUniversityDetails).length != 0
-                                ? Array.from(
-                                      {
-                                          length: singleUniversityDetails[
-                                              inputOptions.Program
-                                          ][inputOptions.Branch],
-                                      },
-                                      (_, i) => i + 1,
-                                  )
-                                : []
-                        }
-                        value={
-                            inputOptions.Semester ? inputOptions.Semester : ""
-                        }
-                        Onclick={(e) =>
-                            setInputOptions((prev) => ({
-                                ...prev,
-                                Semester: e.target.innerText,
-                            }))
-                        }
-                    />
-                </div>
-                <div>
-                    <label className="lablee" htmlFor="MY">
-                        Month :{" "}
-                    </label>
-                    <Dropdown
-                        img={"/month.png"}
-                        list={
-                            inputOptions.Semester &&
-                            inputOptions.Semester != "" &&
-                            Object.keys(singleUniversityDetails).length != 0
-                                ? months
-                                : []
-                        }
-                        value={
-                            inputOptions.Month
-                                ? months.indexOf(inputOptions.Month) + 1
-                                : ""
-                        }
-                        Onclick={(e) =>
-                            setInputOptions((prev) => ({
-                                ...prev,
-                                Month: months.indexOf(e.target.innerText) + 1,
-                            }))
-                        }
-                    />
-                </div>
-                <div>
-                    <label className="lablee" htmlFor="MY">
-                        Exam Type :
-                    </label>
-                    <Dropdown
-                        img={"/education.png"}
-                        list={
-                            inputOptions.Semester &&
-                            inputOptions.Semester != "" &&
-                            Object.keys(singleUniversityDetails).length != 0
-                                ? ["Regular", "Supplementary", "Both"]
-                                : []
-                        }
-                        value={
-                            inputOptions.Examtype ? inputOptions.Examtype : ""
-                        }
-                        Onclick={(e) =>
-                            setInputOptions((prev) => ({
-                                ...prev,
-                                Examtype: e.target.innerText,
-                            }))
-                        }
-                    />
-                </div>
-                <div>
-                    <label className="lablee" htmlFor="MY">
-                        Sem Type :
-                    </label>
-                    <Dropdown
-                        img={"/programs.png"}
-                        placeholder={"Not Specified"}
-                        list={
-                            inputOptions.Semester &&
-                            inputOptions.Semester != "" &&
-                            Object.keys(singleUniversityDetails).length != 0
-                                ? ["Not Specified", "Mid-Sem", "End-Sem"]
-                                : []
-                        }
-                        value={inputOptions.Semtype ? inputOptions.Semtype : ""}
-                        Onclick={(e) =>
-                            setInputOptions((prev) => ({
-                                ...prev,
-                                Semtype: e.target.innerText,
-                            }))
-                        }
-                    />
-                </div>
-            </div>
-            <div
-                className={
-                    mobileclose
-                        ? "mobileclose searchbtnholder "
-                        : "searchbtnholder "
-                }
-            >
-                <button className="Searchbtn" onClick={handelSearch}>
-                    search
-                </button>
-            </div>
+            )}
+
             {mobileclose && (
                 <div className="mobilelist">
                     <span> Showing results :</span>
