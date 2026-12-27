@@ -57,30 +57,66 @@
     flex-direction: column;
     align-items: center;
     background-color: white;
-    padding: 10px 5px;
+    padding: 10px 0px;
     gap: 20px;
 }
 
 .searchrescard {
     display: flex;
+    background-color: white;
     flex-direction: column;
     align-items: center;
     width: 100%;
-    border: 1px solid gray;
-    padding: 10px 8px;
+    border: 3px solid #e1e3e6;
+    padding: 10px;
     border-radius: 10px;
-    box-shadow: rgba(0, 0, 0, 0.2);
+    /* box-shadow: rgba(0, 0, 0, 0.2); */
+}
+.pdfimg {
+    width: 40px;
 }
 .searchtop {
     display: flex;
-    width: inherit;
-    justify-content: space-between;
+    /* justify-content: space-between; */
     width: 100%;
 }
-.searchname {
-    display: block;
-    width: 70%;
+.PdfCardMid {
+    flex: 1;
+    margin: 0 15px;
+    display: flex;
+    flex-direction: column;
 }
+.InsidePdfCardMid > p {
+    font-size: larger;
+}
+.InsidePdfCardMid {
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    width: fit-content;
+}
+.horizontalDash {
+    display: inline-block;
+    width: 30px;
+    margin: auto;
+    height: 4px;
+    border-radius: 25px;
+    margin: 0 5px;
+    background-color: black;
+}
+.PdfCard2 {
+    display: flex;
+    /* margin-top: 10px; */
+    gap: 10px;
+}
+.PdfCard2 > span {
+    padding: 2px 7px;
+    background-color: #f3f4f6;
+    border-radius: 15px;
+    font-size: small;
+    /* color: #e1e3e6; */
+}
+
 .searchcardinnerdiv {
     display: flex;
     width: 20%;
@@ -102,8 +138,14 @@
     display: none;
 }
 .mobilelist {
-    width: 50%;
-    margin: 10px auto 0;
+    max-width: 1100px;
+    margin: 10px auto 10px;
+    background-color: #f3f4f6;
+    padding: 0 10px;
+    border: 3px solid #e1e3e6;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
 }
 
 .download-btn {
@@ -141,8 +183,55 @@
     width: 20%;
     border-radius: 33%;
 }
+.Verticalline {
+    width: 3px;
+    height: 40px;
+    background-color: #e1e3e6;
+    border-radius: 25%;
+    margin: 0 10px;
+}
+.FilterItem {
+    padding: 3px;
+    border: 3px solid #e1e3e6;
+    border-radius: 12px;
+    margin: 10px 5px;
+    background-color: white;
+    font-weight: 500;
+}
+.FilterItems {
+    padding: 1px 10px;
+    border: 3px solid #e1e3e6;
+    border-radius: 15px;
+    margin: 10px 5px;
+    flex-shrink: 0;
+    font-weight: 500;
+}
+.FilterButton {
+    padding: 3px;
+    border: 3px solid #e1e3e6;
+    border-radius: 10px;
+    background-color: white;
+    font-weight: 400;
+    cursor: pointer;
+}
+.Onlyinpc {
+    display: flex;
+    flex: 1;
+    overflow-x: auto;
+    align-items: center;
+    /* font-size: smaller; */
+}
+.Onlyonmobile {
+    display: none;
+}
+.MB {
+    display: none;
+}
 
 @media (width<600px) {
+    .Hehe {
+        display: none;
+    }
     .Loadingele > img {
         width: 50%;
         border-radius: 33%;
@@ -155,13 +244,64 @@
     }
     .mobilelist {
         display: block;
+        align-items: baseline;
         width: 90%;
         font-size: small;
         display: flex;
         flex-direction: column;
-        margin: auto;
         background-color: white;
         padding: 5px;
+    }
+    .FilterItem {
+        width: 80%;
+        border-radius: 10px;
+        text-align: center;
+        align-self: center;
+
+        margin: 5px 0;
+    }
+
+    .FilterButton {
+        width: 100%;
+        text-align: center;
+        font-weight: 600;
+        padding: 4px 0;
+        border-width: 2px;
+        border-radius: 5px;
+        /* align-self: ; */
+    }
+    .Verticalline {
+        display: none;
+    }
+    .Onlyinpc {
+        display: none;
+    }
+    .Onlyonmobile {
+        display: flex;
+        width: 90%;
+        margin: 0 auto;
+        flex-wrap: wrap;
+    }
+    .FilterItems {
+        font-size: small;
+        margin: 2px;
+    }
+    .horizontalDash {
+        display: none;
+    }
+    .PdfCardMid {
+        flex-direction: column;
+        font-size: small;
+    }
+    .InsidePdfCardMid > p {
+        font-size: small;
+    }
+    .InsidePdfCardMid {
+        flex-direction: column;
+        align-items: baseline;
+    }
+    .PdfCard2 {
+        flex-wrap: wrap;
     }
     .NNN {
         margin-top: 5px;
@@ -179,7 +319,15 @@
     .searchname {
         width: 50%;
     }
-    .searchcardinnerdiv {
-        width: 45%;
+    .MB {
+        width: 100%;
+        display: flex;
+        padding: 10px 0;
+        gap: 15px;
+    }
+    .MB > button {
+        width: 50%;
+        text-align: center;
+        display: block;
     }
 }

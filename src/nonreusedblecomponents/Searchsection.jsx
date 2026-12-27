@@ -199,7 +199,6 @@ function Searchsection() {
                 );
             }
         }
-
         setIsLoading(false);
     };
     const months = [
@@ -511,26 +510,59 @@ function Searchsection() {
 
             {mobileclose && (
                 <div className="mobilelist">
-                    <span> Showing results :</span>
-                    {Object.keys(inputOptions).map((a) => {
-                        if (a != "Universityinput") {
-                            return (
-                                <span>
-                                    {" "}
-                                    {a} : {inputOptions[a]} ,
-                                </span>
-                            );
-                        }
-                    })}
-                    <br />
+                    <span style={{ fontWeight: "500" }}>
+                        {" "}
+                        Showing results for:
+                    </span>
+                    <span className="FilterItem">
+                        {inputOptions.University}
+                    </span>
+
                     <span
                         onClick={() => setmobileclose(false)}
-                        style={{ fontWeight: "bold", cursor: "pointer" }}
+                        className="FilterButton"
                     >
                         Edit Filters
                     </span>
+                    <div className="Verticalline"></div>
+                    <div className="Onlyinpc">
+                        {Object.keys(inputOptions).map((a) => {
+                            if (a != "Universityinput" && a != "University") {
+                                if (a == "Semester") {
+                                    return (
+                                        <span className="FilterItems">
+                                            Semester {inputOptions[a]}
+                                        </span>
+                                    );
+                                }
+                                return (
+                                    <span className="FilterItems">
+                                        {inputOptions[a]}
+                                    </span>
+                                );
+                            }
+                        })}
+                    </div>
                 </div>
             )}
+            <div className="Onlyonmobile">
+                {Object.keys(inputOptions).map((a) => {
+                    if (a != "Universityinput" && a != "University") {
+                        if (a == "Semester") {
+                            return (
+                                <span className="FilterItems">
+                                    Semester {inputOptions[a]}
+                                </span>
+                            );
+                        }
+                        return (
+                            <span className="FilterItems">
+                                {inputOptions[a]}
+                            </span>
+                        );
+                    }
+                })}
+            </div>
             {fetchedpapers.length > 0 && (
                 <div
                     className="Searchres"
@@ -539,12 +571,47 @@ function Searchsection() {
                     {fetchedpapers.map((a) => (
                         <div className="searchrescard" key={a._id}>
                             <div className="searchtop">
-                                <p className="searchname">{a.Name}</p>
-                                <div className="searchcardinnerdiv">
-                                    <span
+                                <div
+                                    style={{
+                                        // backgroundColor: "gray ",
+                                        padding: "2px 10px",
+                                    }}
+                                >
+                                    <img
+                                        src="pdf.png"
+                                        alt=""
+                                        className="pdfimg"
+                                    />
+                                </div>
+                                <div className="PdfCardMid">
+                                    <div className="InsidePdfCardMid">
+                                        <p>{a.University} </p>
+                                        <span className="horizontalDash"></span>
+                                        <p>{a.Program}</p>
+                                        <span className="horizontalDash"></span>
+                                        <p>{a.Subject}</p>
+                                    </div>
+                                    <div className="PdfCard2">
+                                        <span>Semester {a.Semester} </span>
+                                        {a.Year != undefined && (
+                                            <span>Year {a.Year}</span>
+                                        )}
+                                        {a.Examtype != "Both" ? (
+                                            <span>{a.Examtype}</span>
+                                        ) : (
+                                            <span>Regular/Supple</span>
+                                        )}
+                                    </div>
+                                </div>
+                                <div className="searchcardinnerdiv Hehe">
+                                    <button
                                         style={{
                                             cursor: "pointer",
                                             userSelect: "none",
+                                            backgroundColor: "transparent",
+                                            padding: "8px 12px",
+                                            borderRadius: "10px",
+                                            border: "3px solid #e1e3e6",
                                         }}
                                         onClick={() => {
                                             handelPreviewclick(
@@ -553,8 +620,8 @@ function Searchsection() {
                                             );
                                         }}
                                     >
-                                        preview
-                                    </span>
+                                        {showpreview ? "Close " : "preview"}
+                                    </button>
                                     <button
                                         disabled={btndownloading}
                                         onClick={() => Handeldownload(a)}
@@ -563,6 +630,30 @@ function Searchsection() {
                                         download
                                     </button>
                                 </div>
+                            </div>
+                            <div className="MB">
+                                <button
+                                    style={{
+                                        cursor: "pointer",
+                                        userSelect: "none",
+                                        backgroundColor: "transparent",
+                                        padding: "8px 12px",
+                                        borderRadius: "10px",
+                                        border: "3px solid #e1e3e6",
+                                    }}
+                                    onClick={() => {
+                                        handelPreviewclick(a._id, a.Filekey);
+                                    }}
+                                >
+                                    {showpreview ? "Close " : "preview"}
+                                </button>
+                                <button
+                                    disabled={btndownloading}
+                                    onClick={() => Handeldownload(a)}
+                                    className="download-btn"
+                                >
+                                    download
+                                </button>
                             </div>
                             {showpreview == a._id && !width && (
                                 <div className="searchbottom">

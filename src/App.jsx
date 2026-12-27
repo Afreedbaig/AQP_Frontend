@@ -31,6 +31,7 @@ function App() {
                 <Route path="/login" element={<LoginSignup />} />
                 <Route path="/signup" element={<LoginSignup />} />
                 <Route path="/Admin" element={<Admin />} />
+                <Route path="/Admin/users" element={<Admin />} />
                 <Route path="/me" element={<UserProfile />} />
                 <Route path="/leaderboard" element={<Leaderboard />} />
                 <Route path="/privacy" element={<Private_policy />} />
